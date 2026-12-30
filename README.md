@@ -18,17 +18,31 @@ Planning does not authorize implementation. Drafting does not authorize tracker 
 
 If you installed `planning@hijazi-planning`, disable or uninstall it and remove the old marketplace registration before adding the same repository under its new marketplace ID. Preserve local edits and disable duplicate standalone copies. Install the new plugin below and open a fresh session. Standalone skill names stay the same. If your marketplace already uses `hijazi-engineering`, update its source to `https://github.com/Hijazi313/hijazi-engineering` and keep the same plugin ID.
 
-## Feature planning example
+## What to expect from each skill
+
+### Product Feature Planning
 
 > We want support agents to issue partial refunds. Only managers can issue full refunds today. Can we just add an amount field?
 
 A useful plan should catch a policy question before discussing the schema. Can support issue several partial refunds that add up to the full payment? It should also explain what happens if two agents refund the same balance, or if a payment provider times out.
 
-[Read the skill](plugins/product-engineering/skills/product-feature-planning/SKILL.md) · [Run the evaluation scenarios](evals/scenarios.md)
+Simple questions get a short recommendation and a way to check it. Complex plans cover affected users, tradeoffs, risks and testable acceptance criteria. The [planning skill](plugins/product-engineering/skills/product-feature-planning/SKILL.md) targets 100, 250 or 500 words for conversational answers. Requested specifications remain complete.
+
+### Task Spec Shaper
+
+> Draft a ticket for the approved rule that only managers can issue full refunds. We haven’t decided whether support agents can refund the full amount in several steps.
+
+The draft should give QA a testable rule. For example, a support agent’s request to refund the full payment in one transaction is rejected. The ticket should flag cumulative refunds as an open decision and explain which checks depend on it.
+
+The [task skill](plugins/product-engineering/skills/task-spec-shaper/SKILL.md) can also review a bug report for missing reproduction steps, draft a discovery task or split work that teams can deliver independently. A review alone leaves the ticket unchanged.
+
+**Using both skills together** — Ask for a policy recommendation and tickets in the same request. Planning comes first. The drafts keep proposed rules separate from approved ones and carry forward unresolved questions.
 
 ## Progressive disclosure
 
-Start with [SKILL.md](plugins/product-engineering/skills/product-feature-planning/SKILL.md). It contains the routing table and the rules that apply to every response. The agent reads matching references on demand. A wording change normally loads none. A payment plan may need several.
+Each skill uses its own `SKILL.md` to select references on demand. A wording change may need none. A refund policy may need several.
+
+### Product Feature Planning references
 
 | Decision | Reference |
 | --- | --- |
@@ -38,11 +52,19 @@ Start with [SKILL.md](plugins/product-engineering/skills/product-feature-plannin
 | What happens if the action fails or repeats? | [Failure and recovery](plugins/product-engineering/skills/product-feature-planning/references/recovery.md) |
 | What can engineers build and verify? | [Acceptance and handoff](plugins/product-engineering/skills/product-feature-planning/references/handoff.md) |
 
-Install the **entire skill directory**. Copying just SKILL.md breaks reference loading. Routing relies on the agent following instructions and having file access. [Check which files it opens](evals/scenarios.md#reference-routing).
+### Task Spec Shaper references
+
+| Task | Reference |
+| --- | --- |
+| Check permissions, authentication or data handling. | [Security and privacy](plugins/product-engineering/skills/task-spec-shaper/references/security-and-privacy.md) |
+| Check how people perceive or operate a changed interface. | [Accessibility](plugins/product-engineering/skills/task-spec-shaper/references/accessibility.md) |
+| Draft a feature, bug or discovery ticket, or show an example. | [Task templates](plugins/product-engineering/skills/task-spec-shaper/references/task-templates.md) |
+
+Install the **entire skill directory** for each standalone skill. Copying just SKILL.md breaks reference loading. Routing relies on the agent following instructions and having file access. [Check which files it opens](evals/scenarios.md#reference-routing).
 
 ## Install
 
-Choose one installation method per client. All methods use the same instructions. No API keys, hooks, MCP servers, or runtime scripts are required by the skill.
+Choose one installation method per client. All methods use the same instructions. No API keys, hooks, MCP servers, or runtime scripts are required by either skill.
 
 ### Claude Code
 
@@ -70,9 +92,7 @@ Open **Plugins → Add → Add plugin marketplace**. Enter the following values.
 
 1. Click **Add marketplace**. Clear any text in the plugin search box.
 2. Under **Hijazi Engineering** (the marketplace), open **product-engineering** (the plugin). Choose **Install** if prompted and check that the plugin is enabled.
-3. Start a new chat. Type `@` and look for **Product Feature Planning** (the skill). Select it and try the prompt below.
-
-> Should we let customers pause a membership for 30 days? Recommend a policy for consecutive requests. Do not implement anything.
+3. Start a new chat. Type `@` and select **Product Feature Planning** or **Task Spec Shaper**. Try the matching [example above](#what-to-expect-from-each-skill).
 
 **Seeing “marketplace root does not contain a supported manifest”?** Retry with the repository URL above, `main`, and no sparse paths. Use the repository root, without a branch or subfolder in the URL.
 
@@ -88,11 +108,11 @@ codex plugin add product-engineering@hijazi-engineering
 codex plugin list -m hijazi-engineering
 ```
 
-Start a new session and select Product Feature Planning from the skills menu or use the installed names `$product-engineering:product-feature-planning` or `$product-engineering:task-spec-shaper`. If your client lacks plugin commands, use the standalone method.
+Start a new session and select either skill from the skills menu or use the installed names `$product-engineering:product-feature-planning` or `$product-engineering:task-spec-shaper`. If your client lacks plugin commands, use the standalone method.
 
 ### Cursor
 
-For versions with GitHub plugin import, open **Customize → From GitHub Repository**, enter `https://github.com/Hijazi313/hijazi-engineering`, and install **product-engineering**. Otherwise use the standalone project method below. Open a fresh Agent chat and look for `product-feature-planning` in the slash menu.
+For versions with GitHub plugin import, open **Customize → From GitHub Repository**, enter `https://github.com/Hijazi313/hijazi-engineering`, and install **product-engineering**. Otherwise use the standalone project method below. Open a fresh Agent chat and look for `product-feature-planning` or `task-spec-shaper` in the slash menu.
 
 Cursor's documentation now redirects to Grok Build. Menu names may vary by release. This repository includes the Cursor marketplace and plugin manifests.
 
@@ -124,17 +144,11 @@ From your target project, use a POSIX shell. Set `base` to the directory for you
 
 Alternatively, copy the desired folder from [skills](plugins/product-engineering/skills) with the [MIT license](LICENSE) into the chosen directory. Keep the folder name intact. For updates, compare your installed copy with the latest folder and preserve local changes.
 
-## What to expect from Feature Planning
-
-- A simple question gets a short answer and a way to check it. Complex decisions include affected users, tradeoffs, risks, and testable criteria.
-- Conversational targets are 100, 250, or 500 words. If relevant supporting detail is withheld for length, the agent identifies it in one line. Requested specifications remain complete.
-- The agent can inspect available evidence. Planning alone does not authorize implementation. The instructions guide behavior and do not enforce tool permissions.
-
 ## Verify and contribute
 
-Run `python3 tests/check.py` with Python 3.9+ and PyYAML installed. It checks both skills, UI metadata, and all plugin paths. Then run the [behavioral scenarios](evals/scenarios.md) in fresh chats. A passing structure check does not verify model behavior.
+Run `python3 tests/check.py` with Python 3.9+ and PyYAML installed. It checks both skills, UI metadata, and all plugin paths. Then run the [planning scenarios](evals/scenarios.md) and [cross-skill routing checks](evals/routing.md) in fresh chats. A passing structure check does not verify model behavior.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for versioning, metadata, reference routing, and the [GOTCHA record format](CONTRIBUTING.md#record-a-gotcha). See the [activation checks](evals/scenarios.md#implicit-activation) and [first recorded case](GOTCHA/product-feature-planning/001-implicit-policy-activation.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for [commit messages](CONTRIBUTING.md#commit-messages), versioning, metadata, reference routing, and the [GOTCHA record format](CONTRIBUTING.md#record-a-gotcha). See the [activation checks](evals/scenarios.md#implicit-activation) and [first recorded case](GOTCHA/product-feature-planning/001-implicit-policy-activation.md).
 
 ## Format references
 

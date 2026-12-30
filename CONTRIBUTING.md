@@ -70,6 +70,17 @@ Version each skill independently. Bump metadata.version for changed skills only.
 
 Follow the [Agent Skills metadata format](https://agentskills.io/specification). Quote string values, including dates and versions. Preserve the original author and created_at. Set updated_at to the package revision date (YYYY-MM-DD, Asia/Karachi). Keep repository canonical and tags a comma-separated string. Metadata describes the package. Put selection criteria in the description.
 
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for every new commit, including squash commits. Write `type(scope): summary` or `type: summary` when no scope is needed. Use an imperative verb and describe the change. Choose a scope that identifies the affected skill, plugin or repository area.
+
+- `docs: explain both product engineering skills`
+- `fix(task-spec-shaper): preserve unresolved decisions in ticket drafts`
+- `test(routing): cover mixed policy and ticket requests`
+- `feat(product-engineering): add a requirements review skill`
+
+For a breaking change, add `!` before the colon and explain the migration in a `BREAKING CHANGE:` footer. Apply the versioning rules above to the affected packages.
+
 ## Validate and submit
 
 1. Run `python3 tests/check.py` from the repository root with Python 3.9+ and PyYAML. Check related links and compare installed files with the source for packaging changes.
