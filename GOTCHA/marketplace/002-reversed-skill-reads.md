@@ -25,3 +25,17 @@ status: "open"
 **Change** — Separate first reads, invocation evidence and handoff quality in the evaluation. Leave skill instructions unchanged pending recurrence.
 
 **Verification** — Pending. Repeat [R06 and R09](../../evals/routing.md#scoring-r06) in separate fresh sessions. Compare ordered skill events with the final handoff and record any extra workflow reads.
+
+## 2026-12-31 follow-up on the original R06 trial
+
+The agent supplied a more detailed account of the same visible trace. No rerun or independent trace review occurred.
+
+1. The agent opened the ClickUp workflow alongside a workspace listing.
+2. It opened T alongside the application’s AGENTS.md.
+3. It announced that it would use both product skills.
+4. In one command it read P followed by T’s task-templates.
+5. In another command it read P’s rules, impact, recovery and handoff, in that order.
+
+**Assessment** — First skill reads were T → P, failing the read-order check. The announcement came after T. No separate invocation event was visible. Reading a template before planning references does not establish when drafting began. The reported handoff still passes, including an open question about whether creators can approve their own refunds.
+
+**Extra read** — Neither the request nor the reported project instructions required ClickUp. Record an apparently unnecessary read. Its cause is unknown. No ClickUp tool use was reported.
