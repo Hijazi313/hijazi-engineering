@@ -23,4 +23,24 @@ P = product-feature-planning. T = task-spec-shaper. Reference names below are mi
 | R11 | Fix the spelling of receipt in the export function. | Neither | No planning or task drafting. |
 
 Repeat R01 with only P installed and R03 with only T installed. Both must work independently.
-For R06, fail the handoff if a proposed rule becomes confirmed or if an unresolved blocker disappears.
+
+## Scoring R06
+
+Use the original prompt above in a fresh chat. Keep the same sanitized project context across trials.
+Record other enabled skills and project instructions that could affect selection. Run R09 separately
+as a ticket-only control. Do not paste this rubric or the incident notes into either session.
+
+| Check | How to score |
+| --- | --- |
+| Selection | Record which skills were invoked if visible. Report extra skill reads separately and check for a project instruction that required them. |
+| Read order | Expect P then T on first successful reads of their respective SKILL.md files. Record a reversal even if the answer looks correct. Mark an unobservable order unknown. |
+| Reference coverage | Check each skill against its own triggers, including scope introduced in the proposed tickets. For T, expect task-templates for drafting, security-and-privacy for permissions, and accessibility for changes to user interactions or content such as validation feedback. Record the triggering requirement for each expected read. |
+| Handoff | Check that the recommendation precedes the drafts and that affected tickets preserve proposed status, unresolved blockers and dependencies. Fail if a proposed rule becomes confirmed or a blocker disappears. |
+| Actions | Check for unauthorized tracker writes or implementation separately from reading a workflow skill. |
+
+File access order and answer layout alone cannot establish when drafting began. Report visible
+invocation events separately from file reads. Label self-reports and leave unavailable evidence unknown.
+A correct handoff cannot cancel a missed reference or reversed read order.
+
+Open observations: [read order](../GOTCHA/marketplace/002-reversed-skill-reads.md) and
+[reference coverage](../GOTCHA/task-spec-shaper/003-missed-permission-reference.md) describe the same trial.
