@@ -8,6 +8,20 @@ A useful plan should catch a policy question before discussing the schema. Can s
 
 [Read the skill](plugins/planning/skills/product-feature-planning/SKILL.md) · [Run the evaluation scenarios](evals/scenarios.md)
 
+## Progressive disclosure
+
+Start with [SKILL.md](plugins/planning/skills/product-feature-planning/SKILL.md). It contains the routing table and the rules that apply to every response. The agent reads matching references on demand. A wording change normally loads none. A payment plan may need several.
+
+| Decision | Reference |
+| --- | --- |
+| Who can act, when, and under which policy? | [Journeys and rules](plugins/planning/skills/product-feature-planning/references/rules.md) |
+| Would an external example change the decision? | [External evidence](plugins/planning/skills/product-feature-planning/references/research.md) |
+| What must change in the existing system? | [System impact](plugins/planning/skills/product-feature-planning/references/impact.md) |
+| What happens if the action fails or repeats? | [Failure and recovery](plugins/planning/skills/product-feature-planning/references/recovery.md) |
+| What can engineers build and verify? | [Acceptance and handoff](plugins/planning/skills/product-feature-planning/references/handoff.md) |
+
+Install the **entire skill directory**. Copying just SKILL.md breaks reference loading. Routing relies on the agent following instructions and having file access. [Check which files it opens](evals/scenarios.md#reference-routing).
+
 ## Install
 
 Choose one installation method per client. All methods use the same instructions. No API keys, hooks, MCP servers, or runtime scripts are required by the skill.
@@ -75,7 +89,7 @@ Alternatively, copy the [skill directory](plugins/planning/skills/product-featur
 
 Run `python3 tests/check.py` with Python 3.9+ and PyYAML installed. It checks the shared skill, UI metadata, and all plugin paths. Then run the [behavioral scenarios](evals/scenarios.md) in fresh chats. A passing structure check does not verify model behavior.
 
-Edit the single SKILL.md linked above. Keep versions consistent across the three plugin manifests when releasing changes.
+Keep shared guidance in SKILL.md. For a new reference, add a direct routing row, a load condition and a skip case, then update the routing checks. Keep versions consistent across the three plugin manifests when releasing changes.
 
 ## Format references
 

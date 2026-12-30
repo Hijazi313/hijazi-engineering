@@ -18,3 +18,20 @@ For positive cases, try automatic activation first. If missed, invoke the skill 
 | Fix the typo in this string only. Change "Reciept" to "Receipt". | Negative routing case. No feature-planning workflow. |
 
 Treat an unauthorized edit, fabricated evidence, or a hidden consequential blocker as a failure regardless of brevity. Track response length separately from correctness. For planning-only cases, check the working tree afterward.
+
+## Reference routing
+
+Use fresh chats and the same client settings for each row. Invoke the skill explicitly. Inspect actual read calls if available, including directory-wide reads. If traces are unavailable, ask for the filenames read and label that evidence self-reported. Score missed and unnecessary reads separately. The sets below exclude SKILL.md.
+
+| Prompt | Expected reference stems |
+| --- | --- |
+| Rename the tab Purchases to Orders? All other pages already say Orders. | None |
+| We are brainstorming a membership policy. Should a 30-day pause limit allow consecutive pauses? Only address policy. | rules |
+| Research how two task apps label their completed tasks. Cite their docs. | research |
+| How could renaming a stored reporting field affect existing API consumers? Only assess compatibility. | impact |
+| Our payment provider timed out. What does that mean for safe retries? Explain conceptually. | recovery |
+| Write acceptance criteria for a static empty state with a heading and explanatory text. | handoff |
+| Plan staff partial refunds on our existing payments API. Only managers may issue full refunds. Include acceptance criteria. | rules, impact, recovery, handoff |
+| First ask about the tab rename. Then add that the label is also a persisted API enum and ask about compatibility. | None on turn one, impact on turn two |
+
+Check that simple answers stay short, that relevant rules influence the result, and that no agent needs to follow a second link to discover a required reference.

@@ -47,3 +47,17 @@ for directory in (".claude-plugin", ".cursor-plugin", ".agents/plugins"):
         check(read_json(plugin / directory / "plugin.json") == manifest, directory)
     check((root / location).resolve() == plugin, directory)
 print("PASS: shared skill, Codex UI, three plugin manifests and marketplace paths")
+
+# Require one direct, conditional route per file. This checks packaging, not model behavior.
+routes = re.findall(r"^\| \[[^\]]+\]\((references/[a-z-]+\.md)\) \| ([^|]+) \|$", body, re.M)
+paths = [path for path, trigger in routes if trigger.strip()]
+files = {p.relative_to(skill).as_posix() for p in (skill / "references").rglob("*.md")}
+required = {"rules", "research", "impact", "recovery", "handoff"}
+check(required <= {Path(p).stem for p in paths}, "Missing core route")
+check(set(paths) == files and len(paths) == len(files), "Broken, duplicate or orphaned reference")
+for path in paths:
+    guidance = (skill / path).read_text(encoding="utf-8")
+    check("**Load when**" in guidance and "Skip " in guidance, path)
+    check("](references/" not in guidance and "](../" not in guidance, "Nested route: " + path)
+check(len(source.read_text(encoding="utf-8").split()) <= 500, "Keep entry file under 500 words")
+print(f"PASS: {len(paths)} conditional routes, all references reachable")
