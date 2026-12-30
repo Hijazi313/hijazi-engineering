@@ -16,7 +16,7 @@ Planning does not authorize implementation. Drafting does not authorize tracker 
 
 ## Migration
 
-If you installed `planning@hijazi-planning`, disable or uninstall it and remove the old marketplace registration before adding the same repository under its new marketplace ID. Preserve local edits and disable duplicate standalone copies. Install the new plugin below and open a fresh session. Standalone skill names stay the same. The GitHub repository URL is unchanged.
+If you installed `planning@hijazi-planning`, disable or uninstall it and remove the old marketplace registration before adding the same repository under its new marketplace ID. Preserve local edits and disable duplicate standalone copies. Install the new plugin below and open a fresh session. Standalone skill names stay the same. If your marketplace already uses `hijazi-engineering`, update its source to `https://github.com/Hijazi313/hijazi-engineering` and keep the same plugin ID.
 
 ## Feature planning example
 
@@ -49,7 +49,7 @@ Choose one installation method per client. All methods use the same instructions
 Run in your terminal, then open a new session.
 
 ```sh
-claude plugin marketplace add Hijazi313/product-feature-planning
+claude plugin marketplace add Hijazi313/hijazi-engineering
 claude plugin install product-engineering@hijazi-engineering
 ```
 
@@ -61,7 +61,7 @@ Open **Plugins → Add → Add plugin marketplace**. Enter the following values.
 
 | Field | Value |
 | --- | --- |
-| Source | `https://github.com/Hijazi313/product-feature-planning` |
+| Source | `https://github.com/Hijazi313/hijazi-engineering` |
 | Git ref | `main` |
 | Sparse paths | **Leave completely empty.** |
 
@@ -83,7 +83,7 @@ Open **Plugins → Add → Add plugin marketplace**. Enter the following values.
 Use these commands in a terminal if you prefer the CLI installation method.
 
 ```sh
-codex plugin marketplace add Hijazi313/product-feature-planning
+codex plugin marketplace add Hijazi313/hijazi-engineering
 codex plugin add product-engineering@hijazi-engineering
 codex plugin list -m hijazi-engineering
 ```
@@ -92,7 +92,7 @@ Start a new session and select Product Feature Planning from the skills menu or 
 
 ### Cursor
 
-For versions with GitHub plugin import, open **Customize → From GitHub Repository**, enter `https://github.com/Hijazi313/product-feature-planning`, and install **product-engineering**. Otherwise use the standalone project method below. Open a fresh Agent chat and look for `product-feature-planning` in the slash menu.
+For versions with GitHub plugin import, open **Customize → From GitHub Repository**, enter `https://github.com/Hijazi313/hijazi-engineering`, and install **product-engineering**. Otherwise use the standalone project method below. Open a fresh Agent chat and look for `product-feature-planning` in the slash menu.
 
 Cursor's documentation now redirects to Grok Build. Menu names may vary by release. This repository includes the Cursor marketplace and plugin manifests.
 
@@ -114,7 +114,7 @@ From your target project, use a POSIX shell. Set `base` to the directory for you
   dest="$base/$skill"
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
-  git clone --depth 1 https://github.com/Hijazi313/product-feature-planning.git "$tmp/src"
+  git clone --depth 1 https://github.com/Hijazi313/hijazi-engineering.git "$tmp/src"
   mkdir -p "$base"
   mkdir "$dest"  # Stops if the destination already exists.
   cp -R "$tmp/src/plugins/product-engineering/skills/$skill/." "$dest/"

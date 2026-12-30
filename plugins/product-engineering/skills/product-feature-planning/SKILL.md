@@ -11,11 +11,11 @@ description: >-
   review and splitting to task-spec-shaper. For both, plan first and pass
   decisions, proposals and blockers to task-spec-shaper when available.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
   author: "Hijazi313"
   created_at: "2026-12-30"
   updated_at: "2026-12-31"
-  repository: "https://github.com/Hijazi313/product-feature-planning"
+  repository: "https://github.com/Hijazi313/hijazi-engineering"
   tags: "product-planning, business-rules, requirements, acceptance-criteria"
 ---
 

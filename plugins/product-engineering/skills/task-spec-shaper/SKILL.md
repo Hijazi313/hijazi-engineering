@@ -7,12 +7,12 @@ description: >-
   unless asked to recommend behavior. For policy alone use product-feature-planning.
   When asked for both, shape tickets after planning.
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
   author: "Muhammad Hamza"
   author_email: "imhamzaa313@gmail.com"
   created_at: "2026-12-17"
   updated_at: "2026-12-31"
-  repository: "https://github.com/Hijazi313/product-feature-planning"
+  repository: "https://github.com/Hijazi313/hijazi-engineering"
   tags: "tasks, requirements, bug-reports, discovery, acceptance-criteria"
 ---
 

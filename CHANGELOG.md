@@ -1,3 +1,8 @@
+# Product Engineering 0.3.1 · 2026-12-31
+
+- Updated [installation instructions](README.md#install) and the repository URL in Product Feature Planning 0.2.3 and Task Spec Shaper 1.2.3 after the rename to `Hijazi313/hijazi-engineering`.
+- The marketplace ID, plugin ID, skill names and routing rules are unchanged from 0.3.0.
+
 # Product Engineering 0.3.0 · 2026-12-31
 
 - **Breaking installation change** — Replace `planning@hijazi-planning` with
