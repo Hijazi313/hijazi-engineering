@@ -1,13 +1,13 @@
 {
-  "name": "hijazi-planning",
+  "name": "hijazi-engineering",
   "owner": {
     "name": "Hijazi313"
   },
   "plugins": [
     {
-      "name": "planning",
-      "source": "./plugins/planning",
-      "description": "Plan product features, resolve business rules and define testable outcomes."
+      "name": "product-engineering",
+      "source": "./plugins/product-engineering",
+      "description": "Decide product behavior and draft or review feature, bug and discovery tickets."
     }
   ]
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Spec Shaper"
+  short_description: "Draft, review or split feature, bug and discovery tickets"
+  default_prompt: "Use $task-spec-shaper to draft a concise task and flag unresolved decisions."

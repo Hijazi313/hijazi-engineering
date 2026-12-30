@@ -7,9 +7,11 @@ description: >-
   about existing workflows, business rules, feature ideas, requirements,
   tradeoffs, system impact and acceptance criteria. Skip factual lookups
   about what code does today, routine debugging and implementation of
-  settled behavior unless the user also asks what should change.
+  settled behavior unless asked what should change. Leave ticket drafting,
+  review and splitting to task-spec-shaper. For both, plan first and pass
+  decisions, proposals and blockers to task-spec-shaper when available.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   author: "Hijazi313"
   created_at: "2026-12-30"
   updated_at: "2026-12-31"

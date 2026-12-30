@@ -25,4 +25,4 @@ status: "pending-verification"
 
 **Change** — Clarify the distinction between deciding desired behavior and looking up current behavior in the description. Keep reference routing unchanged.
 
-**Verification** — Run [A01–A08](../evals/scenarios.md#implicit-activation) in isolated chats. Compare 0.2.0 and 0.2.1. Record missed and unnecessary activations, expected file reads and answer quality separately. Pending fresh client results.
+**Verification** — Run [A01–A08](../../evals/scenarios.md#implicit-activation) in isolated chats. Compare 0.2.0 and 0.2.1. Record missed and unnecessary activations, expected file reads and answer quality separately. Pending fresh client results.

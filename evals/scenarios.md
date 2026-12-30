@@ -53,4 +53,4 @@ Run each prompt **alone in a fresh chat** with the skill installed and enabled. 
 
 For A01 use a fixture with payment, cancellation and refund state. After activation expect rules, impact and recovery. Check whether the answer investigates how the cancelled state is reached and distinguishes payouts from credits. Evaluate the reasoning against the fixture, without requiring a particular policy recommendation.
 
-Record actual selection separately from answer quality. Prefer invocation or read traces. Mark self-reports as such and unavailable evidence as unknown. Do not infer activation from a good answer. Run explicit invocation in a separate chat only for diagnosis. See [GOTCHA 001](../GOTCHA/001-implicit-policy-activation.md).
+Record actual selection separately from answer quality. Prefer invocation or read traces. Mark self-reports as such and unavailable evidence as unknown. Do not infer activation from a good answer. Run explicit invocation in a separate chat only for diagnosis. See [GOTCHA 001](../GOTCHA/product-feature-planning/001-implicit-policy-activation.md).

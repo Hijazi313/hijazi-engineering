@@ -1,4 +1,4 @@
-# Contributing to Product Feature Planning
+# Contributing to Hijazi Engineering
 
 Start with a decision the skill mishandles or a capability users need. Include a minimal prompt, the expected behavior and a case where the new guidance should **not** apply.
 
@@ -7,20 +7,20 @@ Start with a decision the skill mishandles or a capability users need. Include a
 | Symptom | First place to inspect |
 | --- | --- |
 | Skill missing from the client | Marketplace, plugin manifest, installation and enablement |
-| Wrong skill selected or a useful skill missed | Name and description in [SKILL.md](plugins/planning/skills/product-feature-planning/SKILL.md) |
+| Wrong skill selected or a useful skill missed | Name and description in [SKILL.md](plugins/product-engineering/skills/product-feature-planning/SKILL.md) |
 | Right skill, wrong references | Routing table and matching load conditions |
 | Right files, poor decision | Relevant reference or shared guidance |
 | Installation confusion | README and the affected client's steps |
 
-Keep one canonical skill under `plugins/planning/skills/product-feature-planning/`. Keep the entry file within the existing 500-word check, including frontmatter. Preserve the planning boundary. A planning question alone never authorizes implementation.
+Keep one canonical copy per skill under `plugins/<plugin>/skills/<skill>/`. Register each plugin in all three marketplace manifests. Include the root LICENSE in each plugin. Test selection against neighboring skills with [routing scenarios](evals/routing.md). Keep the entry file within the existing 500-word check, including frontmatter. Preserve the planning boundary. A planning question alone never authorizes implementation.
 
 For a new reference, give it one direct relative link in the routing table, a precise trigger, a matching **Load when** statement and an explicit **Skip** case. Avoid chains between references. Add a targeted scenario and a mixed scenario. Keep incident records and test answers outside the installed package.
 
 ## Record a GOTCHA
 
-Use one file per distinct failure pattern in `GOTCHA/NNN-short-kebab-title.md`. Pick the next available three-digit ID, starting at 001. Search existing cases first. Append dated evidence for repeats and reopen verified cases if they regress. Keep the original observation intact.
+Use one file per distinct failure pattern in `GOTCHA/<skill-or-marketplace>/NNN-short-kebab-title.md`. Pick the next available repository-wide three-digit ID, starting at 001. Search existing cases first. Append dated evidence for repeats and reopen verified cases if they regress. Keep the original observation intact.
 
-Use [001](GOTCHA/001-implicit-policy-activation.md) as a worked example. Copy this template and replace placeholders. Omit candidate_version until a fix exists.
+Use [001](GOTCHA/product-feature-planning/001-implicit-policy-activation.md) as a worked example. Copy this template and replace placeholders. Omit candidate_version until a fix exists.
 
 ```markdown
 ---
@@ -66,10 +66,7 @@ Use [Semantic Versioning](https://semver.org/). The compatibility contract inclu
 
 During 0.x development, use a minor bump for breaking changes and explain migration steps. Reserve 1.0.0 for the first stable contract. Choose the highest applicable change per release and reset lower components. Never reuse a released version for different package contents.
 
-For a packaged change, update these together:
-
-1. The [skill frontmatter](plugins/planning/skills/product-feature-planning/SKILL.md) under `metadata.version`.
-2. The [portable](plugins/planning/plugin.json), [Claude Code](plugins/planning/.claude-plugin/plugin.json) and [Cursor](plugins/planning/.cursor-plugin/plugin.json) manifests under `version`.
+Version each skill independently. Bump metadata.version for changed skills only. Bump the containing plugin for every packaged change using the highest applicable impact on its users. Keep the portable, Claude Code and Cursor plugin manifests identical. A packaging-only change leaves skill versions intact. Record the release and migration in [CHANGELOG.md](CHANGELOG.md).
 
 Follow the [Agent Skills metadata format](https://agentskills.io/specification). Quote string values, including dates and versions. Preserve the original author and created_at. Set updated_at to the package revision date (YYYY-MM-DD, Asia/Karachi). Keep repository canonical and tags a comma-separated string. Metadata describes the package. Put selection criteria in the description.
 
