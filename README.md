@@ -37,7 +37,32 @@ claude plugin install planning@hijazi-planning
 
 Use `/planning:product-feature-planning` followed by your idea. For a standalone copy use `/product-feature-planning`.
 
+### Codex desktop (ChatGPT app)
+
+Open **Plugins → Add → Add plugin marketplace**. Enter the following values.
+
+| Field | Value |
+| --- | --- |
+| Source | `https://github.com/Hijazi313/product-feature-planning` |
+| Git ref | `main` |
+| Sparse paths | **Leave completely empty.** |
+
+> [!IMPORTANT]
+> Keep **Sparse paths** blank, including when retrying. The CLI uses `planning@hijazi-planning` to select a plugin. Entering it as a directory filters out the [marketplace manifest](.agents/plugins/marketplace.json).
+
+1. Click **Add marketplace**. Clear any text in the plugin search box.
+2. Under **Hijazi Planning** (the marketplace), open **planning** (the plugin). Choose **Install** if prompted and check that the plugin is enabled.
+3. Start a new chat. Type `@` and look for **Product Feature Planning** (the skill). Select it and try the prompt below.
+
+> Should we let customers pause a membership for 30 days? Recommend a policy for consecutive requests. Do not implement anything.
+
+**Seeing “marketplace root does not contain a supported manifest”?** Retry with the repository URL above, `main`, and no sparse paths. Use the repository root, without a branch or subfolder in the URL.
+
+**Seeing Hijazi Planning but no skill in chat?** Check that **planning** is installed and enabled, then try a fresh chat. Adding the marketplace makes its plugins available for installation.
+
 ### Codex CLI
+
+Use these commands in a terminal if you prefer the CLI installation method.
 
 ```sh
 codex plugin marketplace add Hijazi313/product-feature-planning
