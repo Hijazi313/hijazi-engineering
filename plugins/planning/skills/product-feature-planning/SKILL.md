@@ -1,10 +1,20 @@
 ---
 name: product-feature-planning
 description: >-
-  Evaluate a feature idea, redesign a workflow, review missing requirements,
-  compare product options, or plan business rules, system impact and acceptance
-  criteria before implementation. Skip routine coding, debugging or refactoring
-  when product behavior is already settled.
+  Decide how a product should behave. Use for informal policy questions like
+  "Should we allow this?", "Who should be able to do this?" or "When should
+  this be blocked?", even without a request for a plan. Include decisions
+  about existing workflows, business rules, feature ideas, requirements,
+  tradeoffs, system impact and acceptance criteria. Skip factual lookups
+  about what code does today, routine debugging and implementation of
+  settled behavior unless the user also asks what should change.
+metadata:
+  version: "0.2.1"
+  author: "Hijazi313"
+  created_at: "2026-12-30"
+  updated_at: "2026-12-31"
+  repository: "https://github.com/Hijazi313/product-feature-planning"
+  tags: "product-planning, business-rules, requirements, acceptance-criteria"
 ---
 
 # Product feature planning

@@ -1,4 +1,5 @@
 """Run with Python 3.9+ and PyYAML. No network or client installation required."""
+from datetime import date
 import json
 import re
 from pathlib import Path
@@ -33,6 +34,12 @@ check("$" + skill.name in ui["default_prompt"], "Wrong invocation")
 manifest = read_json(plugin / "plugin.json")
 check(manifest["name"] == plugin.name and manifest["description"], "Invalid plugin identity")
 check(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), "Invalid version")
+metadata = data["metadata"]
+for key in ("version", "author", "created_at", "updated_at", "repository", "tags"):
+    check(isinstance(metadata.get(key), str) and metadata[key].strip(), f"Missing string metadata: {key}")
+check(metadata["version"] == manifest["version"], "Skill and plugin versions differ")
+check(metadata["author"] == manifest["author"]["name"], "Author mismatch")
+check(date.fromisoformat(metadata["created_at"]) <= date.fromisoformat(metadata["updated_at"]), "Invalid date order")
 for directory in (".claude-plugin", ".cursor-plugin", ".agents/plugins"):
     market = read_json(root / directory / "marketplace.json")
     check(market["name"] == "hijazi-planning", directory)
@@ -61,3 +68,24 @@ for path in paths:
     check("](references/" not in guidance and "](../" not in guidance, "Nested route: " + path)
 check(len(source.read_text(encoding="utf-8").split()) <= 500, "Keep entry file under 500 words")
 print(f"PASS: {len(paths)} conditional routes, all references reachable")
+
+records = sorted((root / "GOTCHA").glob("*.md"))
+ids = set()
+for record in records:
+    prefix, header, details = record.read_text(encoding="utf-8").split("---\n", 2)
+    item = yaml.safe_load(header)
+    check(not prefix and re.fullmatch(r"[0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*", record.stem), record)
+    check(item["id"] == record.stem[:3] and item["id"] not in ids, "Invalid or duplicate GOTCHA ID")
+    ids.add(item["id"])
+    date.fromisoformat(item["recorded_at"])
+    check(item["status"] in {"open", "pending-verification", "verified", "deferred"}, record)
+    check(item["severity"] in {"low", "medium", "high"}, record)
+    check(item["category"] in {"activation", "routing", "reasoning", "output", "packaging"}, record)
+    check(item["client"] and item["affected_version"], record)
+    for label in ("Trigger", "Expected", "Observed", "Evidence", "Impact", "Hypothesis", "Change", "Verification"):
+        check(f"**{label}**" in details, f"{record} missing {label}")
+for doc in [root / "README.md", root / "CONTRIBUTING.md", root / "evals/scenarios.md", *records]:
+    for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+        if "://" not in target:
+            check((doc.parent / target.split("#")[0]).exists(), f"Broken link in {doc}: {target}")
+print(f"PASS: metadata, {len(records)} GOTCHA records and local document paths")

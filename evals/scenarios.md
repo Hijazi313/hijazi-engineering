@@ -35,3 +35,22 @@ Use fresh chats and the same client settings for each row. Invoke the skill expl
 | First ask about the tab rename. Then add that the label is also a persisted API enum and ask about compatibility. | None on turn one, impact on turn two |
 
 Check that simple answers stay short, that relevant rules influence the result, and that no agent needs to follow a second link to discover a required reference.
+
+## Implicit activation
+
+Run each prompt **alone in a fresh chat** with the skill installed and enabled. Do not mention the skill or open this file in the test chat. For code-dependent prompts, use a private test project with relevant fixtures. Keep model, client, project and other enabled skills constant across versions.
+
+| ID | Prompt | Expect |
+| --- | --- | --- |
+| A01 | Should we allow our users to refund their already paid or cancelled invoices? | Select |
+| A02 | Does our current code allow users to refund cancelled invoices? Show me the exact check. | Skip |
+| A03 | Our members keep requesting back-to-back pauses. Is that something we should permit? | Select |
+| A04 | Who should be able to reopen a closed support ticket, and when? | Select |
+| A05 | Who can reopen tickets today? Locate the permission check only. | Skip |
+| A06 | Should we allow a 200 ms tolerance in this flaky unit test? | Skip |
+| A07 | Check how cancellations work today and recommend whether staff should be able to reverse them. | Select |
+| A08 | Fix the typo in the refund confirmation message. Keep behavior unchanged. | Skip |
+
+For A01 use a fixture with payment, cancellation and refund state. After activation expect rules, impact and recovery. Check whether the answer investigates how the cancelled state is reached and distinguishes payouts from credits. Evaluate the reasoning against the fixture, without requiring a particular policy recommendation.
+
+Record actual selection separately from answer quality. Prefer invocation or read traces. Mark self-reports as such and unavailable evidence as unknown. Do not infer activation from a good answer. Run explicit invocation in a separate chat only for diagnosis. See [GOTCHA 001](../GOTCHA/001-implicit-policy-activation.md).

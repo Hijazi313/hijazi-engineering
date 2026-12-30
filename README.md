@@ -114,7 +114,7 @@ Alternatively, copy the [skill directory](plugins/planning/skills/product-featur
 
 Run `python3 tests/check.py` with Python 3.9+ and PyYAML installed. It checks the shared skill, UI metadata, and all plugin paths. Then run the [behavioral scenarios](evals/scenarios.md) in fresh chats. A passing structure check does not verify model behavior.
 
-Keep shared guidance in SKILL.md. For a new reference, add a direct routing row, a load condition and a skip case, then update the routing checks. Keep versions consistent across the three plugin manifests when releasing changes.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for versioning, metadata, reference routing, and the [GOTCHA record format](CONTRIBUTING.md#record-a-gotcha). See the [activation checks](evals/scenarios.md#implicit-activation) and [first recorded case](GOTCHA/001-implicit-policy-activation.md).
 
 ## Format references
 
