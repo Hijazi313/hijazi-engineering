@@ -1,6 +1,8 @@
 # Hijazi Engineering
 
-This repository is the canonical home of both skills. The former Task Spec Shaper repository is retained for history. Install **Product Engineering** to get two independently usable skills.
+Hijazi Engineering is a marketplace of engineering skills for Codex, Claude Code and Cursor.
+
+The **Product Engineering** plugin includes two skills. **Product Feature Planning** helps you decide how a feature should behave. **Task Spec Shaper** turns requirements into clear, testable tickets. Use either skill on its own or combine them when you need both a decision and a draft.
 
 | Request | Skill |
 | --- | --- |
