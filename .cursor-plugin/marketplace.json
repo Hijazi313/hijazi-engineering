@@ -1,0 +1,13 @@
+{
+  "name": "hijazi-planning",
+  "owner": {
+    "name": "Hijazi313"
+  },
+  "plugins": [
+    {
+      "name": "planning",
+      "source": "plugins/planning",
+      "description": "Plan product features, resolve business rules and define testable outcomes."
+    }
+  ]
+}

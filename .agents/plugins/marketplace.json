@@ -1,0 +1,20 @@
+{
+  "name": "hijazi-planning",
+  "interface": {
+    "displayName": "Hijazi Planning"
+  },
+  "plugins": [
+    {
+      "name": "planning",
+      "source": {
+        "source": "local",
+        "path": "./plugins/planning"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

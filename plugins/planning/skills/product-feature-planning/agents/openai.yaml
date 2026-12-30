@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Feature Planning"
+  short_description: "Plan feature scope, business rules, risks, and acceptance criteria"
+  default_prompt: "Use $product-feature-planning to evaluate this feature, recommend a scope, and identify blockers before implementation."
