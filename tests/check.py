@@ -23,6 +23,7 @@ def check(condition, message):
 core_routes = {
     "product-feature-planning": {"rules", "research", "impact", "recovery", "handoff"},
     "task-spec-shaper": {"task-templates", "security-and-privacy", "accessibility"},
+    "spec-driven-delivery": {"phases", "verification"},
 }
 
 

@@ -7,7 +7,7 @@
     {
       "name": "product-engineering",
       "source": "plugins/product-engineering",
-      "description": "Decide product behavior and draft or review feature, bug and discovery tickets."
+      "description": "Decide product behavior, draft or review tickets, plan delivery phases and verify completion."
     }
   ]
 }
