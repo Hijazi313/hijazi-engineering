@@ -21,6 +21,12 @@ For Product Engineering, mirror the portable manifest in the repository-level [A
 
 The marketplace files are [Codex](.agents/plugins/marketplace.json), [Claude Code](.claude-plugin/marketplace.json) and [Cursor](.cursor-plugin/marketplace.json). Add a plugin for a separately installable collection. Add a skill for a distinct user request and deliverable. Extend a reference when only conditional guidance changes.
 
+## Client compatibility
+
+Keep skills client-independent. Put platform-specific requirements in manifests, installation documentation and compatibility tests. Add client-specific behavior to a skill only when a reproducible limitation requires it. Record the failing scenario and the expected result before changing the skill.
+
+Keep shared repository instructions in [AGENTS.md](AGENTS.md). [CLAUDE.md](CLAUDE.md) imports them with `@AGENTS.md`. Add only Claude Code-specific instructions below the import.
+
 ## Where to make a change
 
 | Symptom | First place to inspect |
