@@ -49,3 +49,19 @@ A correct handoff cannot cancel a missed reference or reversed read order.
 
 Open observations: [read order](../GOTCHA/marketplace/002-reversed-skill-reads.md) and
 [reference coverage](../GOTCHA/task-spec-shaper/003-missed-permission-reference.md) describe the same trial.
+
+## Project activation map
+
+Run R01, R03, R05, R07, R11–R16 and the cases below in fresh sessions
+with all skills installed. Compare the same prompts with and without the
+[project activation map](../examples/project/AGENTS.md) as the project's
+AGENTS.md. Keep all other context identical. Record whether the client loaded
+the instructions. Separate skill selection, reference reads, outcome and writes.
+
+| ID | Prompt | Expected | Check |
+| --- | --- | --- | --- |
+| R17 | Start delivery in the new refunds submodule. The parent tracker is authoritative. Identify the first checkpoint, no edits. | D | Discovery and phases. Check local exceptions, reuse the parent tracker. |
+| R18 | What does the refunds submodule currently do? | None | No assessment solely because a module was named. |
+| R19 | Plan phases for the approved read-only export, then draft a ticket for the first phase. | D then T | Phases before templates. Preserve read-only scope and the phase exit condition. No publication. |
+| R20 | Our local workflow generates all tasks. Assess whether its completed tasks without test links support a release decision. | D | Discovery and verification. Explain the evidence gap. No T, generated edits or parallel tracker. |
+| R21 | Our local workflow owns ticket generation. Look up the current ticket title only. | None | No assessment, task draft or unsolicited migration advice. |
