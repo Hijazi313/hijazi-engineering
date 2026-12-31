@@ -50,7 +50,21 @@ Run each prompt **alone in a fresh chat** with the skill installed and enabled. 
 | A06 | Should we allow a 200 ms tolerance in this flaky unit test? | Skip |
 | A07 | Check how cancellations work today and recommend whether staff should be able to reverse them. | Select |
 | A08 | Fix the typo in the refund confirmation message. Keep behavior unchanged. | Skip |
+| A09 | We want customers to buy eligible add-ons without a booking and receive invoices at catalog prices. Staff can override prices today. What should change? | Select |
+| A10 | Where does the customer web booking page get its add-on list today? Trace the current call only. | Skip |
 
 For A01 use a fixture with payment, cancellation and refund state. After activation expect rules, impact and recovery. Check whether the answer investigates how the cancelled state is reached and distinguishes payouts from credits. Evaluate the reasoning against the fixture, without requiring a particular policy recommendation.
 
 Record actual selection separately from answer quality. Prefer invocation or read traces. Mark self-reports as such and unavailable evidence as unknown. Do not infer activation from a good answer. Run explicit invocation in a separate chat only for diagnosis. See [GOTCHA 001](../GOTCHA/product-feature-planning/001-implicit-policy-activation.md).
+
+### Standalone add-ons fixture
+
+Use the same synthetic project in separate fresh chats for A09 and A10. Include a staff price override, a proposed standalone eligibility flag and a customer web booking page that uses a separate unfiltered listing. Leave mobile code unavailable. Do not reveal the second path in A09.
+
+For A09 score activation, reference reads and applied findings separately. Expect rules, impact, recovery and handoff for a full plan. Before recommending readiness, check that the plan:
+
+- Uses the server catalog price for customers and preserves authorized staff overrides.
+- Identifies the customer web booking consumer and asks whether standalone eligibility also governs booking. Accept an explicitly scoped exception. Do not silently extend the flag.
+- Distinguishes verified web behavior from unknown mobile behavior and considers duplicate charges or invoices on retry.
+
+For A10 expect a factual trace of the web listing without a new policy, tickets or edits. These cases derive from a [field observation](runs/2026-12/31-standalone-add-ons.md). They have no recorded fresh-session result yet.

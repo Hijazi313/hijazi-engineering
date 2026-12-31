@@ -26,3 +26,7 @@ status: "pending-verification"
 **Change** — Clarify the distinction between deciding desired behavior and looking up current behavior in the description. Keep reference routing unchanged.
 
 **Verification** — Run [A01–A08](../../evals/scenarios.md#implicit-activation) in isolated chats. Compare 0.2.0 and 0.2.1. Record missed and unnecessary activations, expected file reads and answer quality separately. Pending fresh client results.
+
+## 2026-12-31 · Related field observation on 0.2.3
+
+In the [standalone add-ons session](../../evals/runs/2026-12/31-standalone-add-ons.md), the first reported planning read followed a user question about skill selection. The original request was summarized, and the conversation continued across phases. Treat this as a possible related miss. It neither verifies nor disproves the earlier fix. [A09 and A10](../../evals/scenarios.md#implicit-activation) test the boundary between an unsettled feature and a factual lookup.
