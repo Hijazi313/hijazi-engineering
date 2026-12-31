@@ -80,6 +80,11 @@ for plugin in plugins.values():
         seen.add(skill.name)
         check_skill(skill)
 
+# Antigravity installs the repository root as one plugin.
+antigravity = read_json(root / ".antigravity-plugin/plugin.json")
+expected = {**read_json(product / "plugin.json"), "skills": f"./{product.relative_to(root).as_posix()}/skills"}
+check(antigravity == expected, "Antigravity manifest must match Product Engineering and its skills path")
+
 for directory in (".claude-plugin", ".cursor-plugin", ".agents/plugins"):
     market = read_json(root / directory / "marketplace.json")
     check(market["name"] == "hijazi-engineering", directory)

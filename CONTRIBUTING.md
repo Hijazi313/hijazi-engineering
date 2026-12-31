@@ -17,6 +17,8 @@ Apply every relevant row. A change is ready when its companion files and checks 
 | Any packaged edit | Changed skill metadata and containing plugin manifests | Apply [versioning](#versioning-and-metadata), update [CHANGELOG.md](CHANGELOG.md) and document migration for breaking changes. |
 | Contributor guidance or validation | CONTRIBUTING.md, AGENTS.md or [tests/check.py](tests/check.py) | Keep policy here, entry instructions in AGENTS.md and deterministic checks in tests. Exercise both accepted and rejected examples for a changed check. |
 
+For Product Engineering, mirror the portable manifest in the repository-level [Antigravity manifest](.antigravity-plugin/plugin.json) and point `skills` to the canonical skill directory. This direct install covers only Product Engineering. For packaging changes, run `agy plugin validate .` when available and check [installed skill discovery](README.md#google-antigravity). Report any untested steps.
+
 The marketplace files are [Codex](.agents/plugins/marketplace.json), [Claude Code](.claude-plugin/marketplace.json) and [Cursor](.cursor-plugin/marketplace.json). Add a plugin for a separately installable collection. Add a skill for a distinct user request and deliverable. Extend a reference when only conditional guidance changes.
 
 ## Where to make a change

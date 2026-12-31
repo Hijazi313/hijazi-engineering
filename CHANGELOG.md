@@ -1,3 +1,7 @@
+# Product Engineering 0.6.0 · 2026-12-31
+
+- Added [Google Antigravity installation from GitHub](README.md#google-antigravity) for all three existing skills. Skill versions are unchanged. No migration is required. Disable duplicate standalone copies before enabling the plugin.
+
 # Product Engineering 0.5.0 · 2026-12-31
 
 - Expanded Spec-Driven Delivery 0.2.0 with convention assessment, coordination, fresh-session prompts and six optional templates. Existing issue trackers and approved project decisions remain authoritative within their scope.

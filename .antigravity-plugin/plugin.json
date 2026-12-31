@@ -1,0 +1,9 @@
+{
+  "name": "product-engineering",
+  "version": "0.6.0",
+  "description": "Decide product behavior, draft or review tickets, plan delivery phases and verify completion.",
+  "author": {
+    "name": "Hijazi313"
+  },
+  "skills": "./plugins/product-engineering/skills"
+}
