@@ -1,7 +1,9 @@
 """Run with Python 3.9+ and PyYAML. No network or client installation required."""
+import argparse
 from datetime import date
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -104,8 +106,58 @@ for record in records:
     check(item["client"] and item["affected_version"], record)
     for label in ("Trigger", "Expected", "Observed", "Evidence", "Impact", "Hypothesis", "Change", "Verification"):
         check(f"**{label}**" in details, f"{record} missing {label}")
-for doc in [root / "README.md", root / "CONTRIBUTING.md", root / "CHANGELOG.md", *(root / "evals").rglob("*.md"), *records]:
+for doc in [root / "AGENTS.md", root / "README.md", root / "CONTRIBUTING.md", root / "CHANGELOG.md", *(root / "evals").rglob("*.md"), *records]:
     for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
         if "://" not in target:
             check((doc.parent / target.split("#")[0]).exists(), f"Broken link in {doc}: {target}")
 print(f"PASS: metadata, {len(records)} GOTCHA records and local document paths")
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=root).decode("utf-8")
+
+
+def package_version(path, contents):
+    if path.name == "plugin.json":
+        return json.loads(contents)["version"]
+    header = contents.split("---\n", 2)[1]
+    return yaml.safe_load(header)["metadata"]["version"]
+
+
+def check_release(base):
+    """Compare the working tree, including new files, with a committed baseline."""
+    commit = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}").strip()
+    previous = set(git("ls-tree", "-r", "--name-only", "-z", commit, "--", "plugins").split("\0"))
+    changed = git("diff", "--name-only", "--no-renames", "-z", commit, "--", "plugins")
+    added = git("ls-files", "--others", "--exclude-standard", "-z", "--", "plugins")
+    manifests = set()
+    for filename in (changed + added).split("\0"):
+        if not filename:
+            continue
+        path = Path(filename)
+        if len(path.parts) < 3:
+            continue
+        plugin = Path(*path.parts[:2])
+        manifests.add(plugin / "plugin.json")
+        if len(path.parts) >= 5 and path.parts[2] == "skills":
+            manifests.add(Path(*path.parts[:4]) / "SKILL.md")
+
+    for path in sorted(manifests):
+        # Added and removed packages have no pair of versions to compare.
+        if path.as_posix() not in previous or not (root / path).is_file():
+            continue
+        before = package_version(path, git("show", f"{commit}:{path.as_posix()}"))
+        after = package_version(path, (root / path).read_text(encoding="utf-8"))
+        check(tuple(map(int, after.split("."))) > tuple(map(int, before.split("."))),
+              f"{path} must advance beyond {before}")
+    if manifests:
+        changes = git("diff", "--name-only", commit, "--", "CHANGELOG.md")
+        check(changes.strip(), "Record package changes in CHANGELOG.md")
+    print(f"PASS: release comparison with {commit[:10]}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", help="Git revision to compare with the working tree")
+    args = parser.parse_args()
+    if args.base:
+        check_release(args.base)

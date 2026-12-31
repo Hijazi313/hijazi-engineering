@@ -148,7 +148,7 @@ Alternatively, copy the desired folder from [skills](plugins/product-engineering
 
 Run `python3 tests/check.py` with Python 3.9+ and PyYAML installed. It checks both skills, UI metadata, and all plugin paths. Then run the [planning scenarios](evals/scenarios.md) and [cross-skill routing checks](evals/routing.md) in fresh chats. A passing structure check does not verify model behavior.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for [commit messages](CONTRIBUTING.md#commit-messages), versioning, metadata, reference routing, and the [GOTCHA record format](CONTRIBUTING.md#record-a-gotcha). See the [activation checks](evals/scenarios.md#implicit-activation) and [first recorded case](GOTCHA/product-feature-planning/001-implicit-policy-activation.md).
+Start with the [change checklist](CONTRIBUTING.md#change-checklist). Agents should read [AGENTS.md](AGENTS.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for [commit messages](CONTRIBUTING.md#commit-messages), versioning, metadata, reference routing, and the [GOTCHA record format](CONTRIBUTING.md#record-a-gotcha). See the [activation checks](evals/scenarios.md#implicit-activation) and [first recorded case](GOTCHA/product-feature-planning/001-implicit-policy-activation.md).
 
 ## Format references
 

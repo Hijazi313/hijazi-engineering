@@ -1,13 +1,30 @@
 # Contributing to Hijazi Engineering
 
-Start with a decision the skill mishandles or a capability users need. Include a minimal prompt, the expected behavior and a case where the new guidance should **not** apply.
+For a behavior change, start with a minimal prompt, the expected behavior and a nearby case where the guidance should **not** apply. Agents should start with [AGENTS.md](AGENTS.md).
+
+## Change checklist
+
+Apply every relevant row. A change is ready when its companion files and checks are accounted for. Keep unrelated work separate.
+
+| Change | Primary location | Complete the change |
+| --- | --- | --- |
+| Field report | [Run history](evals/runs/) | Follow [record a run](#record-a-run). Link an existing scenario or add a reusable case if coverage is missing. |
+| Distinct failure or recurrence | [GOTCHA](GOTCHA/) | Search existing patterns first. Link the run and regression case. Append evidence to a match. |
+| Single-skill behavior | [Planning scenarios](evals/scenarios.md) or `evals/<skill>.md` for another skill | Include expected observable outcomes, a negative control and any required fixture. Link the suite from the README when adding one. |
+| Skill selection or handoff | [Routing scenarios](evals/routing.md) | Cover the intended skill, the nearest competing request and mixed use where applicable. Check both sides of a handoff. |
+| New or changed skill | `plugins/<plugin>/skills/<skill>/` | Inspect adjacent skills for overlap. Align SKILL.md, agents/openai.yaml, reference routes, examples and tests. Show how to invoke a new skill in README.md. |
+| New or changed plugin | `plugins/<plugin>/` | Keep plugin.json, .claude-plugin/plugin.json and .cursor-plugin/plugin.json aligned. Check LICENSE, installation and discovery. Update all three marketplace entries when registration changes. |
+| Any packaged edit | Changed skill metadata and containing plugin manifests | Apply [versioning](#versioning-and-metadata), update [CHANGELOG.md](CHANGELOG.md) and document migration for breaking changes. |
+| Contributor guidance or validation | CONTRIBUTING.md, AGENTS.md or [tests/check.py](tests/check.py) | Keep policy here, entry instructions in AGENTS.md and deterministic checks in tests. Exercise both accepted and rejected examples for a changed check. |
+
+The marketplace files are [Codex](.agents/plugins/marketplace.json), [Claude Code](.claude-plugin/marketplace.json) and [Cursor](.cursor-plugin/marketplace.json). Add a plugin for a separately installable collection. Add a skill for a distinct user request and deliverable. Extend a reference when only conditional guidance changes.
 
 ## Where to make a change
 
 | Symptom | First place to inspect |
 | --- | --- |
 | Skill missing from the client | Marketplace, plugin manifest, installation and enablement |
-| Wrong skill selected or a useful skill missed | Name and description in [SKILL.md](plugins/product-engineering/skills/product-feature-planning/SKILL.md) |
+| Wrong skill selected or a useful skill missed | Descriptions in the affected skill and its nearest neighbor |
 | Right skill, wrong references | Routing table and matching load conditions |
 | Right files, poor decision | Relevant reference or shared guidance |
 | Installation confusion | README and the affected client's steps |
@@ -15,6 +32,16 @@ Start with a decision the skill mishandles or a capability users need. Include a
 Keep one canonical copy per skill under `plugins/<plugin>/skills/<skill>/`. Register each plugin in all three marketplace manifests. Include the root LICENSE in each plugin. Test selection against neighboring skills with [routing scenarios](evals/routing.md). Keep the entry file within the existing 500-word check, including frontmatter. Preserve the planning boundary. A planning question alone never authorizes implementation.
 
 For a new reference, give it one direct relative link in the routing table, a precise trigger, a matching **Load when** statement and an explicit **Skip** case. Avoid chains between references. Add a targeted scenario and a mixed scenario. Keep incident records and test answers outside the installed package.
+
+## Record a run
+
+1. Save one sanitized account per execution under `evals/runs/YYYY-MM/DD-short-topic.md` using the [standalone add-ons example](evals/runs/2026-12/31-standalone-add-ons.md). Use a unique suffix for a separate same-day run. For additional evidence from the same execution, append a dated note and retain the original.
+2. Record the sanitized prompt or label it a summary. Include client, model, versions, session continuity, relevant preloads, explicit interventions and evidence source. Distinguish traces, self-reports and hypotheses. Mark missing facts unknown.
+3. Score selection, reference reads, application of guidance and outcome separately. Record successes, misses, handoffs and side effects. A file read alone cannot establish application. Capture the observable requirement that triggered each disputed reference.
+4. Map the run to existing scenarios without counting an informal session as a controlled trial. Cross-link related incidents. Keep successful runs even when there is no GOTCHA. Keep project-only failures in their owning project.
+5. Apply the privacy rules below to all records. If details cannot be shared safely, omit them and state the evidence limit.
+
+Use `GOTCHA/<skill>/` for a failure owned by one skill and `GOTCHA/marketplace/` for cross-skill selection, sequencing or shared packaging. A single trial can support several findings but counts once. Recheck repository-wide IDs and filenames against the latest branch before publishing.
 
 ## Record a GOTCHA
 
@@ -83,7 +110,9 @@ For a breaking change, add `!` before the colon and explain the migration in a `
 
 ## Validate and submit
 
-1. Run `python3 tests/check.py` from the repository root with Python 3.9+ and PyYAML. Check related links and compare installed files with the source for packaging changes.
-2. Run the affected [scenarios](evals/scenarios.md) and a nearby negative example. Use fresh chats for each activation attempt. Never preload the skill or reveal expected files. Repeat inconsistent cases three times.
-3. Report client, model, installed version, trial counts and evidence. Separate selection, reference reads and outcome quality. Record misses and unnecessary selections. Exclude unknowns from rates and report them separately.
-4. In the pull request, summarize the decision, version rationale, linked incidents, checks run, unverified clients and any migration. Mark a GOTCHA verified only after behavioral evidence supports it.
+- [ ] Compare the complete change with the applicable checklist rows. Check new files, links and the staged diff for accidental edits, private information and whitespace errors.
+- [ ] Run `python3 tests/check.py` from the repository root with Python 3.9+ and PyYAML. For a Git checkout, use `python3 tests/check.py --base <starting-commit>` to also compare the current working files with the recorded revision. For a branch, use the merge base with the target branch. Without Git history, compare the same package versions and changelog against the original snapshot manually.
+- [ ] For package changes, compare installed files with source and check discovery. For behavior changes, run affected scenarios and nearby negative cases in fresh chats. Keep expected answers out of test chats. Repeat inconsistent cases three times. For documentation-only changes, check examples and links.
+- [ ] Record client, model, versions, trial counts and evidence for behavioral results. Separate selection, reads, application and outcome. Exclude unknowns from rates. Mark a GOTCHA verified only with evidence from the affected and negative cases.
+- [ ] Recheck the target revision before publication. Resolve concurrent edits, duplicate IDs and release version collisions. Rerun affected checks against the reconciled result.
+- [ ] In the pull request or handoff, state the result, affected files, version rationale, related records, checks run, unverified clients and migration steps where relevant. If a check is blocked, explain why and what remains unverified. After publishing, verify the intended changes on the target branch.
