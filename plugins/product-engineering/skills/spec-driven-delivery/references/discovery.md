@@ -1,8 +1,8 @@
 # Assess delivery conventions
 
 **Load when** establishing or assessing conventions, entering unfamiliar
-delivery scope, resolving conflicts, or reviewing changed assumptions or an
-agreed review trigger. Skip routine resumes with clear, unchanged ownership
+delivery scope, resolving workflow conflicts, or reviewing changed assumptions,
+recurring failures, newly blocking gaps or an agreed trigger. Skip routine resumes with clear, unchanged ownership
 and no review due.
 
 ## Bound the review
@@ -19,11 +19,38 @@ and no review due.
 - If history is missing, reconstruct the minimum from current sources.
   Distinguish an unavailable checkpoint from evidence of a broken process.
 
+## Work alongside another delivery method
+
+Trace one requirement through the project's instructions, active skills,
+specification, tasks and evidence. Identify who owns each step from applicable
+instructions and actual use. A tool's presence alone does not establish ownership.
+If another workflow generates the spec or tracker, use its supported inputs
+and outputs. Avoid competing artifacts and direct edits to generated files.
+Contribute an independent readiness or evidence check where useful.
+
+For overlapping instructions, follow the governing rule for that responsibility.
+If ownership remains ambiguous, explain the conflicting actions and ask which
+one governs before making dependent changes. Continue independent checks.
+
+When a gap materially limits delivery, tell the user what you observed, what
+cannot be verified or resumed, and the smallest change that would help.
+For example, “Your tasks record completion but omit the tested revision.
+Link the run and commit on each affected task so I can tell which checks
+still apply after a change.” Preserve working parts. Recommend a specific
+bundled practice when it improves the outcome. For a broader switch, explain
+the recurring cost of the current approach, migration effort and a reversible
+one-feature trial. Avoid recommending a switch on formatting differences.
+
 ## Leave useful context
 
-Report new or changed risks, their effect and the smallest remedy. For a known
-open issue, link it only when it affects this assignment. Skip repeated advice
-on an accepted trade-off unless new evidence changes its consequences.
+Raise a material gap when first found. At a later handoff or phase boundary,
+give one short reminder if an unresolved gap now blocks the next decision,
+has caused another failure or reaches an agreed review point. State what
+changed and link the previous recommendation. Otherwise omit it. When
+authorized, note the reminder in the existing checkpoint so other agents
+can avoid repeating it. Never reopen an accepted trade-off solely because
+a new agent, module or phase is involved. Always disclose limits on a
+current verification claim, even when the risk was accepted.
 
 When future work depends on the result and updates are authorized, use the
 existing issue, decision or checkpoint. Capture the scope, basis (revision or

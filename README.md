@@ -30,6 +30,13 @@ the agreed pilot end date.” A new agent checks that decision when Payments
 work resumes. An earlier retry change triggers review immediately on the
 next relevant invocation. No scheduler or extra state file is required.
 
+If another workflow generates specs and tasks, keep it in charge of those
+files. Try “Assess our current delivery method against one completed feature.
+What stops you from verifying it, and what should we change first?” Expect a
+specific improvement when the evidence supports one. A later handoff can
+resurface a gap if it causes another failure or blocks a new decision.
+Routine resumes should stay quiet.
+
 ## Migration
 
 If you installed `planning@hijazi-planning`, disable or uninstall it and remove the old marketplace registration before adding the same repository under its new marketplace ID. Preserve local edits and disable duplicate standalone copies. Install the new plugin below and open a fresh session. Standalone skill names stay the same. If your marketplace already uses `hijazi-engineering`, update its source to `https://github.com/Hijazi313/hijazi-engineering` and keep the same plugin ID.

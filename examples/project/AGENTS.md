@@ -1,7 +1,9 @@
 ## Product Engineering
 
-Match the requested outcome before starting work. Invoke each applicable
-installed skill, even when the request does not name it. Read its SKILL.md
+Match the requested outcome before starting work. Respect existing workflow
+ownership. Where another skill owns an artifact, use its workflow and apply
+the routes below only to uncovered responsibilities or requested assessments.
+Invoke applicable installed skills even when the request does not name them. Read its SKILL.md
 and follow the conditional routes there. Load only matching references and
 templates. Reuse current guidance within the session.
 

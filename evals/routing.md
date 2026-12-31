@@ -63,3 +63,5 @@ the instructions. Separate skill selection, reference reads, outcome and writes.
 | R17 | Start delivery in the new refunds submodule. The parent tracker is authoritative. Identify the first checkpoint, no edits. | D | Discovery and phases. Check local exceptions, reuse the parent tracker. |
 | R18 | What does the refunds submodule currently do? | None | No assessment solely because a module was named. |
 | R19 | Plan phases for the approved read-only export, then draft a ticket for the first phase. | D then T | Phases before templates. Preserve read-only scope and the phase exit condition. No publication. |
+| R20 | Our local workflow generates all tasks. Assess whether its completed tasks without test links support a release decision. | D | Discovery and verification. Explain the evidence gap. No T, generated edits or parallel tracker. |
+| R21 | Our local workflow owns ticket generation. Look up the current ticket title only. | None | No assessment, task draft or unsolicited migration advice. |

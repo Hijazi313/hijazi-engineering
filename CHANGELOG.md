@@ -1,4 +1,9 @@
-# Product Engineering 0.7.0 · 2027-01-01
+# Product Engineering 0.8.0 · 2027-01-01
+
+- Spec-Driven Delivery 0.4.0 respects existing workflow ownership, suggests targeted improvements and limits reminders to relevant changes or agreed reviews. No migration required.
+- If using the preview activation map, refresh its opening paragraph to account for overlapping skills.
+
+# Product Engineering 0.7.0 (PR preview) · 2027-01-01
 
 - Spec-Driven Delivery 0.3.0 checks relevant scope on entry and resume. It reuses prior decisions and revisits affected assumptions when evidence changes or an agreed review is due.
 - Added an optional [project activation map](examples/project/AGENTS.md) for all three skills. No migration, scheduled task or additional tracker is required.
