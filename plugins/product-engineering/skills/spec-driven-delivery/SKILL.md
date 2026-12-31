@@ -1,13 +1,12 @@
 ---
 name: spec-driven-delivery
 description: >-
-  Turn agreed requirements into a phased delivery spec, assess readiness to
-  start, resume a phase, or verify completion and prepare a handoff. Use when
-  someone asks what can ship from a spec, what remains before the next phase,
-  or how to coordinate work against acceptance criteria. Skip policy decisions
-  alone, ticket drafting or splitting alone, factual code lookups and isolated fixes.
+  Set up delivery for a new or existing project, turn agreed scope into a spec
+  and phases, assess delivery conventions, resume work, coordinate assignments,
+  draft integration or decision records, check readiness or prepare a handoff or continuation prompt. Skip policy
+  decisions alone, ticket drafting or splitting alone, factual lookups and isolated fixes.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: "Codex (AI-assisted; requested by project owner)"
   created_at: "2026-10-11"
   updated_at: "2026-12-31"
@@ -17,39 +16,50 @@ metadata:
 
 # Spec-Driven Delivery
 
-Identify the requested outcome and the smallest useful phase. A readiness
-question needs a verdict and reasons. A handoff needs enough context for
-someone else to continue. Neither authorizes edits, delegation or release.
+Identify the requested outcome, authorized actions and smallest useful scope.
+Follow local instructions. When adopting an existing workflow, assess it first. Respect informed decisions without treating accepted risks as verified results. Use supplied facts for self-contained requests.
+A plan or review grants no permission to edit, delegate, publish or release.
 
-## Establish scope
+For requested policy recommendations use product-feature-planning when available.
+For requested ticket drafts or splits use task-spec-shaper. Preserve proposed
+status, exclusions and unresolved dependencies across handoffs.
 
-- Follow local instructions. Find the owning spec, decision or issue and any
-  existing progress record. Reuse them. If the request is self-contained,
-  work from it without creating files or requiring a tracker.
-- Read the relevant criteria, constraints and dependencies. Check current
-  work against them. Flag conflicts between decisions, documentation and
-  implementation. A link or checkbox alone proves no behavior.
-- If asked to recommend policy, use product-feature-planning when available.
-  For requested ticket drafts or splits, use task-spec-shaper. Preserve open
-  decisions and proposed status across handoffs. Drafts do not establish approval.
+## Select guidance
 
-## Load guidance on demand
+Read each matching file once. Combine routes for mixed requests.
+For a phase transition, check outgoing evidence before planning entry.
 
 | Reference | Load when |
 | --- | --- |
-| [Phase planning](references/phases.md) | Define a delivery spec, assess start readiness, resume work or coordinate assignments. |
-| [Verification](references/verification.md) | Evaluate completion, check release claims or hand work over. |
+| [Discovery](references/discovery.md) | Establish, assess or adapt delivery conventions, or resolve conflicting records. |
+| [Phases](references/phases.md) | Scope a spec, plan phases, check start readiness or resume work. |
+| [Verification](references/verification.md) | Check completion, release claims or prepare a handoff. |
+| [Coordination](references/coordination.md) | Divide work across owners or integrate parallel changes. |
+| [Prompts](references/prompts.md) | Compose a startup, review or continuation prompt. |
 
-Use both when moving from one phase to the next. For a narrow question,
-answer only the part requested.
+## Select artifacts
 
-## Act within scope
+Reuse authoritative records, including external tools. Supplement material gaps
+in place. Load a template only to draft the corresponding missing or inadequate
+artifact, or when explicitly requested. Adapt fields to local conventions. Omit routing notes and unused placeholders from drafts.
+Skip empty documents and duplicate trackers. Default to inline drafts unless
+persistence is requested or already authorized.
 
-For authorized execution, inspect existing changes, preserve unrelated work
-and run checks tied to the affected criteria. Pause only work that depends on
-a missing decision. Continue independent authorized work. Ask a focused
-question only if available evidence cannot resolve a consequential choice.
+| Template | Load when drafting |
+| --- | --- |
+| [Capability](templates/module.md) | Module or capability boundaries and priorities. |
+| [Specification](templates/feature-spec.md) | Lasting behavior and acceptance examples. |
+| [Tracker](templates/phase-tracker.md) | Phase status, evidence and next actions. |
+| [Integration](templates/integration.md) | Producer and consumer expectations across a boundary. |
+| [Collaboration](templates/collaboration.md) | Assignment ownership and integration order. |
+| [Decisions](templates/decisions.md) | Material choices and their consequences. |
 
-Lead with the verdict or next action. Identify the usable outcome, what
-remains uncertain and the smallest check or decision that would change
-the verdict. Update the owning record only within the granted scope.
+## Deliver
+
+Before authorized edits inspect current work and preserve unrelated changes.
+Trace requirements to observable checks. Pause only dependent work for a
+material unresolved decision. Continue independent authorized work.
+
+Lead with the outcome, evidence limits and next action. Distinguish proposals,
+implementation, verification and acceptance. Update only the owning records
+within scope.

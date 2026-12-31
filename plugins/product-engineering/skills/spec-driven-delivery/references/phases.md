@@ -1,27 +1,40 @@
-# Planning and resuming a phase
+# Plan, enter and resume a phase
 
-**Load when** defining a delivery spec, assessing start readiness, resuming work
-or coordinating assignments. Skip this for a completion check alone.
+**Load when** scoping a spec, planning phases, assessing start readiness or
+resuming work. Skip a completion check alone.
 
-Start with the action a user or downstream system should be able to perform.
-Identify the agreed rule, its source and the observable result. Keep proposals
-and exclusions visible. If the spec is missing, draft only the requested scope
-from known facts and label assumptions.
+## Define the increment
 
-Group work by independently verifiable outcomes. For each phase, capture
-the prerequisite, the behavior delivered, how to prove it and what the next
-phase can rely on. Use existing criterion IDs where available. Keep a single
-phase when splitting adds no useful checkpoint.
+1. Describe who performs the action, what changes and what must remain true.
+   Trace each requirement to a decision, obligation or explicit assumption.
+   Check existing capabilities before proposing new ones.
+2. Challenge scope. What fails if this waits? Could a smaller change meet the
+   same need? Separate essentials for this phase from later product needs.
+3. Connect each essential rule to an observable acceptance example, a task and
+   a suitable check. Reuse stable IDs or links. Include relevant failure cases.
+4. Split only at useful checkpoints. Name the usable result, what remains
+   unavailable and what the next phase can rely on.
 
-For example, importing a file can start with a preview that identifies
-invalid rows without storing data. Committing valid rows can wait for a
-decision on duplicate handling if that decision does not affect preview.
+Choose boundaries from the work. A library may need a compatibility check
+against a caller. A queued workflow may need proof that replay is safe.
+A screen may need a rendered recovery path. Use actual consumers and failure
+modes to choose checks. Avoid prescribing a stack or an architectural layer
+per phase.
 
-On resume, compare the last checkpoint with current changes and decisions.
-Recheck evidence affected by drift. Carry unresolved work forward explicitly.
-If assignments are requested, identify who owns each change, shared interfaces,
-integration order and who verifies the combined result. Flag unassigned work.
+## Decide what can start
 
-Recommend starting only the portion with clear behavior, available dependencies
-and a feasible check. State what blocks the remainder and who can resolve it
-if known. A proposed sequence grants no authority to execute it.
+Check authorization, unresolved choices, dependencies, access and a feasible
+verification path. Separate readiness to implement from readiness to verify.
+For example, previewing invalid rows can start while duplicate handling for
+saving is undecided, provided preview does not classify duplicates.
+
+## Resume and transition
+
+Locate the last checkpoint and assignment. Read the linked criteria, decisions
+and affected invariants. Inspect current changes and compare them with the
+recorded revision. Identify superseded assumptions, stale evidence and unfinished
+work. State the next safe action before continuing within scope.
+
+At a transition preserve the closed phase's history. Carry forward unmet items
+with their original links. Record changed scope against the decision that
+changed it. Do not silently promote a future task into the current phase.

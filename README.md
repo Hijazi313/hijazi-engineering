@@ -45,6 +45,12 @@ The [task skill](plugins/product-engineering/skills/task-spec-shaper/SKILL.md) c
 
 The handoff should keep the phase open and name the missing check. Run two concurrent refunds of 20 against a remaining balance of 30 and verify the total stays within 30. A readiness review leaves code and trackers unchanged.
 
+For a new project, try “We have no tracker or chosen stack. Plan the first verifiable increment for a CSV import.” Start with an outcome and a check. Create documents only when needed and authorized.
+
+For an existing project, try “Our issue says complete but the release checklist says retry testing is pending. Can we proceed?” The skill checks which record governs the decision and explains what can continue. It respects an informed choice to keep the workflow.
+
+Six [optional templates](plugins/product-engineering/skills/spec-driven-delivery/templates) cover capability boundaries, feature specs, phase tracking, integrations, collaboration and decisions. Keep existing records where they work.
+
 If your project already has a local `spec-driven-delivery`, keep its project rules and enable only one copy of the skill.
 
 ## Progressive disclosure
@@ -75,6 +81,9 @@ Install the **entire skill directory** for each standalone skill. Copying just S
 
 | Request | Reference |
 | --- | --- |
+| Establish or assess project conventions. | [Discovery](plugins/product-engineering/skills/spec-driven-delivery/references/discovery.md) |
+| Coordinate owners and shared changes. | [Coordination](plugins/product-engineering/skills/spec-driven-delivery/references/coordination.md) |
+| Write a fresh-session prompt. | [Prompts](plugins/product-engineering/skills/spec-driven-delivery/references/prompts.md) |
 | Plan or resume a phase. | [Phase planning](plugins/product-engineering/skills/spec-driven-delivery/references/phases.md) |
 | Check completion or prepare a handoff. | [Verification](plugins/product-engineering/skills/spec-driven-delivery/references/verification.md) |
 
