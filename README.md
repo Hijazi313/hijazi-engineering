@@ -93,6 +93,27 @@ Choose one installation method per client. All methods use the same instructions
 
 ### Google Antigravity
 
+Choose one method below. For a single skill, use the [standalone instructions](#standalone-project-installation). Avoid installing the same skills twice.
+
+#### Desktop app without the CLI
+
+1. On [GitHub](https://github.com/Hijazi313/hijazi-engineering), select **Code → Download ZIP** and extract the archive.
+2. Open the extracted folder, then open `plugins`. Copy the entire `product-engineering` folder, including `plugin.json`, `LICENSE` and `skills/`.
+3. Paste it into **one** of the [plugin directories](https://antigravity.google/docs/plugins/) below. Create missing directories if needed.
+
+   | Scope | Destination for the copied folder |
+   | --- | --- |
+   | All projects on this computer | `~/.gemini/config/plugins/` |
+   | One project | `.agents/plugins/` inside the project root |
+
+   On macOS, press **Command + Shift + G** in Finder to enter the global path. For a project install, check that the manifest is at `.agents/plugins/product-engineering/plugin.json`.
+
+4. Reopen the workspace and check **Plugins → Installed** (**Customizations** in earlier releases). In a new chat, type `/spec-driven-delivery` and try the question below.
+
+To update a manual installation, preserve any local edits and replace the copied folder with the latest version.
+
+#### Antigravity CLI
+
 With the [Antigravity CLI](https://antigravity.google/docs/plugins/) installed, run these commands in a terminal.
 
 ```sh
@@ -100,9 +121,11 @@ agy plugin install https://github.com/Hijazi313/hijazi-engineering
 agy plugin list --json
 ```
 
-Look for an enabled `product-engineering` entry with three skills — `product-feature-planning`, `task-spec-shaper` and `spec-driven-delivery`. Open a new agent conversation and try “Can we close the refund phase if the only evidence is a ticket marked done?” Expect a request for verification evidence before closing.
+The [Antigravity manifest](.antigravity-plugin/plugin.json) installs Product Engineering directly from this repository. No marketplace registration is needed. For a local checkout, run `agy plugin validate .` and `agy plugin install .` from the repository root instead.
 
-The [Antigravity manifest](.antigravity-plugin/plugin.json) installs Product Engineering directly from this repository. No marketplace registration is needed. For a local checkout, run `agy plugin validate .` and `agy plugin install .` from the repository root instead. To use one skill without the CLI, follow the [standalone instructions](#standalone-project-installation).
+#### Verify the installation
+
+Look for an enabled `product-engineering` entry with three skills — `product-feature-planning`, `task-spec-shaper` and `spec-driven-delivery`. Open a new agent conversation and try “Can we close the refund phase if the only evidence is a ticket marked done?” Expect a request for verification evidence before closing.
 
 ### Claude Code
 
