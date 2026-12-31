@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec-Driven Delivery"
+  short_description: "Assess project workflows, plan phases and verify delivery"
+  default_prompt: "Use $spec-driven-delivery to check whether this phase can close and identify any missing evidence."

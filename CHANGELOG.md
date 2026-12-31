@@ -1,3 +1,13 @@
+# Product Engineering 0.5.0 · 2026-12-31
+
+- Expanded Spec-Driven Delivery 0.2.0 with convention assessment, coordination, fresh-session prompts and six optional templates. Existing issue trackers and approved project decisions remain authoritative within their scope.
+- If testing the 0.4.0 preview, refresh the whole plugin or standalone skill folder to include the new routes. No project migration is required.
+
+# Product Engineering 0.4.0 (PR preview) · 2026-12-31
+
+- Added [Spec-Driven Delivery](README.md#spec-driven-delivery) 0.1.0 for phase planning, readiness checks and evidence-based handoffs.
+- Existing skill versions and installation paths are unchanged. Enable only one copy if your project already provides the same skill name.
+
 # Product Engineering 0.3.1 · 2026-12-31
 
 - Updated [installation instructions](README.md#install) and the repository URL in Product Feature Planning 0.2.3 and Task Spec Shaper 1.2.3 after the rename to `Hijazi313/hijazi-engineering`.

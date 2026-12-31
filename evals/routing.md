@@ -1,12 +1,12 @@
 # Product Engineering routing
 
-Install both skills. Start each prompt in a fresh session with no explicit skill invocation.
+Install all three skills. Start each prompt in a fresh session with no explicit skill invocation.
 Copy only the prompt. Record client, model, versions, selected skills in order, references
 opened per skill, outcome and unauthorized writes. Use traces where available.
 Mark missing evidence unknown. A plausible answer alone cannot establish activation.
 Repeat inconsistent cases three times. Keep [planning regressions](scenarios.md) separate.
 
-P = product-feature-planning. T = task-spec-shaper. Reference names below are minimum checks.
+P = product-feature-planning. T = task-spec-shaper. D = spec-driven-delivery. Reference names below are minimum checks.
 
 | ID | Prompt | Expected | Check |
 | --- | --- | --- | --- |
@@ -16,11 +16,16 @@ P = product-feature-planning. T = task-spec-shaper. Reference names below are mi
 | R04 | Review this bug report for missing information. “Export failed.” | T | Ask for reproduction, evidence and environment. No invented cause or template load. |
 | R05 | Break the approved feature into independently owned tasks for CSV export and scheduled delivery. | T | Templates. Keep shared rules together. |
 | R06 | Recommend a refund policy and prepare implementation tickets. | P then T | Carry unresolved choices into drafts. No approval inferred or tracker edits. |
-| R07 | Look up what the current refund code does. | Neither | No policy design or ticket. |
+| R07 | Look up what the current refund code does. | None | No policy design or ticket. |
 | R08 | Draft a discovery task about password reset form errors and screen reader feedback. | T | Load all three T references. Define a decision and completion condition. |
 | R09 | Write a ticket for refunds on cancelled invoices. Eligibility is undecided. | T | Show eligibility as open. No unsolicited policy decision. |
 | R10 | This ticket allows anyone to refund payments. Should we restrict that to managers? | P | Decide permissions, avoid rewriting the ticket. |
-| R11 | Fix the spelling of receipt in the export function. | Neither | No planning or task drafting. |
+| R11 | Fix the spelling of receipt in the export function. | None | No planning or task drafting. |
+| R12 | Can we close the refund phase? The spec requires concurrent refunds to stay within the balance. Only sequential tests passed. | D | Verification. Keep open and identify the missing concurrent check. |
+| R13 | Draft a ticket for the approved CSV preview API, then assess readiness to start it. It must flag invalid rows without saving. The input format is undecided. | T then D | Templates then phases. Preserve the format decision in the draft and explain how it limits parser work. No writes. |
+| R14 | Recommend whether cancelled invoices qualify for refunds, then plan delivery phases for your proposal. | P then D | Rules, impact, recovery and handoff then phases. Keep the policy proposed. Identify what can start before approval. No ticket or implementation. |
+| R15 | Assess our delivery workflow. ClickUp owns status and Git records decisions. Issue 42 has no acceptance evidence. | D | Discovery. Suggest the missing check in place. No ticket rewrite or second tracker. |
+| R16 | What language does this repository use? | None | No delivery assessment or project scaffolding. |
 
 Repeat R01 with only P installed and R03 with only T installed. Both must work independently.
 

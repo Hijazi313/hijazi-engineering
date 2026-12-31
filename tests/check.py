@@ -23,6 +23,7 @@ def check(condition, message):
 core_routes = {
     "product-feature-planning": {"rules", "research", "impact", "recovery", "handoff"},
     "task-spec-shaper": {"task-templates", "security-and-privacy", "accessibility"},
+    "spec-driven-delivery": {"discovery", "phases", "verification", "coordination", "prompts"},
 }
 
 
@@ -43,18 +44,22 @@ def check_skill(skill):
     check(re.fullmatch(r"\d+\.\d+\.\d+", metadata["version"]), "Invalid skill version")
     check(date.fromisoformat(metadata["created_at"]) <= date.fromisoformat(metadata["updated_at"]), "Invalid date order")
     # Require one direct, conditional route per file. This checks packaging, not model behavior.
-    routes = re.findall(r"^\| \[[^\]]+\]\((references/[a-z-]+\.md)\) \| ([^|]+) \|$", body, re.M)
+    routes = re.findall(r"^\| \[[^\]]+\]\(((?:references|templates)/[a-z-]+\.md)\) \| ([^|]+) \|$", body, re.M)
     paths = [path for path, trigger in routes if trigger.strip()]
-    files = {p.relative_to(skill).as_posix() for p in (skill / "references").rglob("*.md")}
+    files = {p.relative_to(skill).as_posix() for folder in ("references", "templates")
+             for p in (skill / folder).rglob("*.md")}
     required = core_routes.get(skill.name, set())
-    check(required <= {Path(p).stem for p in paths}, "Missing core route")
+    check({f"references/{name}.md" for name in required} <= set(paths), "Missing core route")
+    if skill.name == "spec-driven-delivery":
+        templates = {"module", "feature-spec", "phase-tracker", "integration", "collaboration", "decisions"}
+        check({f"templates/{name}.md" for name in templates} <= set(paths), "Missing delivery template")
     check(set(paths) == files and len(paths) == len(files), "Broken, duplicate or orphaned reference")
     for path in paths:
         guidance = (skill / path).read_text(encoding="utf-8")
         check("**Load when**" in guidance and "Skip " in guidance, path)
-        check("](references/" not in guidance and "](../" not in guidance, "Nested route: " + path)
+        check(not re.search(r"\]\((?:references/|templates/|\.\./)", guidance), "Nested route: " + path)
     check(len(source.read_text(encoding="utf-8").split()) <= 500, "Keep entry file under 500 words")
-    print(f"PASS: {len(paths)} conditional routes, all references reachable")
+    print(f"PASS: {len(paths)} conditional routes, all routed files reachable")
 
 
 plugins = {p.name: p for p in (root / "plugins").iterdir() if p.is_dir()}

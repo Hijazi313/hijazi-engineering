@@ -2,14 +2,15 @@
 
 Hijazi Engineering is a marketplace of engineering skills for Codex, Claude Code and Cursor.
 
-The **Product Engineering** plugin includes two skills. **Product Feature Planning** helps you decide how a feature should behave. **Task Spec Shaper** turns requirements into clear, testable tickets. Use either skill on its own or combine them when you need both a decision and a draft.
+The **Product Engineering** plugin helps you decide how a feature should behave, turn requirements into tickets and verify delivery against an agreed spec. Each skill works independently.
 
 | Request | Skill |
 | --- | --- |
 | Should managers be allowed to refund a cancelled invoice? | [Product Feature Planning](plugins/product-engineering/skills/product-feature-planning/SKILL.md) |
 | Review this bug report or turn an approved rule into tickets. | [Task Spec Shaper](plugins/product-engineering/skills/task-spec-shaper/SKILL.md) |
 | Recommend a refund policy and draft implementation tickets. | Plan first, then shape tickets. Keep recommendations separate from approved requirements. |
-| What does the refund code currently do? | Neither skill is needed. |
+| Can we close the refund phase with the evidence we have? | [Spec-Driven Delivery](plugins/product-engineering/skills/spec-driven-delivery/SKILL.md) |
+| What does the refund code currently do? | No skill is needed. |
 
 Selection depends on the client and model. [Routing scenarios](evals/routing.md) cover ambiguous requests.
 Planning does not authorize implementation. Drafting does not authorize tracker changes.
@@ -36,7 +37,21 @@ The draft should give QA a testable rule. For example, a support agent’s reque
 
 The [task skill](plugins/product-engineering/skills/task-spec-shaper/SKILL.md) can also review a bug report for missing reproduction steps, draft a discovery task or split work that teams can deliver independently. A review alone leaves the ticket unchanged.
 
-**Using both skills together** — Ask for a policy recommendation and tickets in the same request. Planning comes first. The drafts keep proposed rules separate from approved ones and carry forward unresolved questions.
+**Combining planning and ticket drafting** — Ask for a policy recommendation and tickets in the same request. Planning comes first. The drafts keep proposed rules separate from approved ones and carry forward unresolved questions.
+
+### Spec-Driven Delivery
+
+> Can we close the refund phase? Single refunds pass, but we haven't tested two requests against the same balance. The spec requires that total refunds never exceed the payment.
+
+The handoff should keep the phase open and name the missing check. Run two concurrent refunds of 20 against a remaining balance of 30 and verify the total stays within 30. A readiness review leaves code and trackers unchanged.
+
+For a new project, try “We have no tracker or chosen stack. Plan the first verifiable increment for a CSV import.” Start with an outcome and a check. Create documents only when needed and authorized.
+
+For an existing project, try “Our issue says complete but the release checklist says retry testing is pending. Can we proceed?” The skill checks which record governs the decision and explains what can continue. It respects an informed choice to keep the workflow.
+
+Six [optional templates](plugins/product-engineering/skills/spec-driven-delivery/templates) cover capability boundaries, feature specs, phase tracking, integrations, collaboration and decisions. Keep existing records where they work.
+
+If your project already has a local `spec-driven-delivery`, keep its project rules and enable only one copy of the skill.
 
 ## Progressive disclosure
 
@@ -62,9 +77,19 @@ Each skill uses its own `SKILL.md` to select references on demand. A wording cha
 
 Install the **entire skill directory** for each standalone skill. Copying just SKILL.md breaks reference loading. Routing relies on the agent following instructions and having file access. [Check which files it opens](evals/scenarios.md#reference-routing).
 
+### Spec-Driven Delivery references
+
+| Request | Reference |
+| --- | --- |
+| Establish or assess project conventions. | [Discovery](plugins/product-engineering/skills/spec-driven-delivery/references/discovery.md) |
+| Coordinate owners and shared changes. | [Coordination](plugins/product-engineering/skills/spec-driven-delivery/references/coordination.md) |
+| Write a fresh-session prompt. | [Prompts](plugins/product-engineering/skills/spec-driven-delivery/references/prompts.md) |
+| Plan or resume a phase. | [Phase planning](plugins/product-engineering/skills/spec-driven-delivery/references/phases.md) |
+| Check completion or prepare a handoff. | [Verification](plugins/product-engineering/skills/spec-driven-delivery/references/verification.md) |
+
 ## Install
 
-Choose one installation method per client. All methods use the same instructions. No API keys, hooks, MCP servers, or runtime scripts are required by either skill.
+Choose one installation method per client. All methods use the same instructions. No API keys, hooks, MCP servers, or runtime scripts are required by these skills.
 
 ### Claude Code
 
@@ -75,7 +100,7 @@ claude plugin marketplace add Hijazi313/hijazi-engineering
 claude plugin install product-engineering@hijazi-engineering
 ```
 
-Use `/product-engineering:product-feature-planning` or `/product-engineering:task-spec-shaper` followed by your idea. For standalone copies use `/product-feature-planning` or `/task-spec-shaper`.
+Use `/product-engineering:product-feature-planning`, `/product-engineering:task-spec-shaper` or `/product-engineering:spec-driven-delivery` followed by your request. For standalone copies use `/product-feature-planning`, `/task-spec-shaper` or `/spec-driven-delivery`.
 
 ### Codex desktop (ChatGPT app)
 
@@ -92,7 +117,7 @@ Open **Plugins → Add → Add plugin marketplace**. Enter the following values.
 
 1. Click **Add marketplace**. Clear any text in the plugin search box.
 2. Under **Hijazi Engineering** (the marketplace), open **product-engineering** (the plugin). Choose **Install** if prompted and check that the plugin is enabled.
-3. Start a new chat. Type `@` and select **Product Feature Planning** or **Task Spec Shaper**. Try the matching [example above](#what-to-expect-from-each-skill).
+3. Start a new chat. Type `@` and select **Product Feature Planning**, **Task Spec Shaper** or **Spec-Driven Delivery**. Try the matching [example above](#what-to-expect-from-each-skill).
 
 **Seeing “marketplace root does not contain a supported manifest”?** Retry with the repository URL above, `main`, and no sparse paths. Use the repository root, without a branch or subfolder in the URL.
 
@@ -108,11 +133,11 @@ codex plugin add product-engineering@hijazi-engineering
 codex plugin list -m hijazi-engineering
 ```
 
-Start a new session and select either skill from the skills menu or use the installed names `$product-engineering:product-feature-planning` or `$product-engineering:task-spec-shaper`. If your client lacks plugin commands, use the standalone method.
+Start a new session and select a skill from the skills menu or use the installed names `$product-engineering:product-feature-planning`, `$product-engineering:task-spec-shaper` or `$product-engineering:spec-driven-delivery`. If your client lacks plugin commands, use the standalone method.
 
 ### Cursor
 
-For versions with GitHub plugin import, open **Customize → From GitHub Repository**, enter `https://github.com/Hijazi313/hijazi-engineering`, and install **product-engineering**. Otherwise use the standalone project method below. Open a fresh Agent chat and look for `product-feature-planning` or `task-spec-shaper` in the slash menu.
+For versions with GitHub plugin import, open **Customize → From GitHub Repository**, enter `https://github.com/Hijazi313/hijazi-engineering`, and install **product-engineering**. Otherwise use the standalone project method below. Open a fresh Agent chat and look for `product-feature-planning`, `task-spec-shaper` or `spec-driven-delivery` in the slash menu.
 
 Cursor's documentation now redirects to Grok Build. Menu names may vary by release. This repository includes the Cursor marketplace and plugin manifests.
 
@@ -130,7 +155,7 @@ From your target project, use a POSIX shell. Set `base` to the directory for you
 (
   set -eu
   base=.agents/skills
-  skill=product-feature-planning  # Or task-spec-shaper
+  skill=product-feature-planning  # Or task-spec-shaper or spec-driven-delivery
   dest="$base/$skill"
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
@@ -146,7 +171,7 @@ Alternatively, copy the desired folder from [skills](plugins/product-engineering
 
 ## Verify and contribute
 
-Run `python3 tests/check.py` with Python 3.9+ and PyYAML installed. It checks both skills, UI metadata, and all plugin paths. Then run the [planning scenarios](evals/scenarios.md) and [cross-skill routing checks](evals/routing.md) in fresh chats. A passing structure check does not verify model behavior.
+Run `python3 tests/check.py` with Python 3.9+ and PyYAML installed. It checks all three skills, UI metadata, and all plugin paths. Then run the [planning scenarios](evals/scenarios.md), [delivery scenarios](evals/spec-driven-delivery.md) and [cross-skill routing checks](evals/routing.md) in fresh chats. A passing structure check does not verify model behavior.
 
 Start with the [change checklist](CONTRIBUTING.md#change-checklist). Agents should read [AGENTS.md](AGENTS.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for [commit messages](CONTRIBUTING.md#commit-messages), versioning, metadata, reference routing, and the [GOTCHA record format](CONTRIBUTING.md#record-a-gotcha). See the [activation checks](evals/scenarios.md#implicit-activation) and [first recorded case](GOTCHA/product-feature-planning/001-implicit-policy-activation.md).
 
