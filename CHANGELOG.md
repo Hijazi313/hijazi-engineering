@@ -1,3 +1,8 @@
+# Product Engineering 0.7.0 · 2027-01-01
+
+- Spec-Driven Delivery 0.3.0 checks relevant scope on entry and resume. It reuses prior decisions and revisits affected assumptions when evidence changes or an agreed review is due.
+- Added an optional [project activation map](examples/project/AGENTS.md) for all three skills. No migration, scheduled task or additional tracker is required.
+
 # Product Engineering 0.6.0 · 2026-12-31
 
 - Added [Google Antigravity installation from GitHub](README.md#google-antigravity) for all three existing skills. Skill versions are unchanged. No migration is required. Disable duplicate standalone copies before enabling the plugin.

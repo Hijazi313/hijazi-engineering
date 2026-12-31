@@ -8,3 +8,6 @@ These instructions apply to repository maintenance. Keep contributor instruction
 4. Keep one source of truth. Link related records, preserve earlier observations and avoid copying project-specific rules into shared skills. Sanitize evidence before writing it.
 5. Follow [validation and submission](CONTRIBUTING.md#validate-and-submit). Review the complete diff, including new files. If another contributor changed the base, reconcile their work and repeat affected checks. Never overwrite unrelated changes or force-push to resolve a conflict.
 6. Use [Conventional Commits](CONTRIBUTING.md#commit-messages). Report what changed, checks actually run, pending evidence and publication status. Distinguish a local edit, an open pull request and a verified remote commit.
+
+For projects adopting Product Engineering, use the [project activation map](examples/project/AGENTS.md).
+Keep it aligned with skill selection and handoffs when those change. Its routes apply to adopting projects.

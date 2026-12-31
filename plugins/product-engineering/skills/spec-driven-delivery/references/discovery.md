@@ -1,7 +1,41 @@
 # Assess delivery conventions
 
-**Load when** establishing, assessing or adapting a delivery workflow or
-resolving conflicting records. Skip routine progress checks with clear ownership.
+**Load when** establishing or assessing conventions, entering unfamiliar
+delivery scope, resolving conflicts, or reviewing changed assumptions or an
+agreed review trigger. Skip routine resumes with clear, unchanged ownership
+and no review due.
+
+## Bound the review
+
+- On first adoption, identify the project's governing instructions and where
+  decisions, progress and evidence live. Sample one relevant work item.
+- On first entry into a module or submodule, inherit applicable project rules.
+  Check local exceptions, ownership and the interfaces touched by this assignment.
+  If the parent conventions still fit, stop there. Avoid surveying sibling modules.
+- On later visits, investigate changes that can invalidate a decision or check,
+  such as a new owner, revised contract, conflicting status or repeated handoff
+  failure. Follow the impact across boundaries only as far as necessary.
+  Expand project-wide only when a shared convention is affected across the project.
+- If history is missing, reconstruct the minimum from current sources.
+  Distinguish an unavailable checkpoint from evidence of a broken process.
+
+## Leave useful context
+
+Report new or changed risks, their effect and the smallest remedy. For a known
+open issue, link it only when it affects this assignment. Skip repeated advice
+on an accepted trade-off unless new evidence changes its consequences.
+
+When future work depends on the result and updates are authorized, use the
+existing issue, decision or checkpoint. Capture the scope, basis (revision or
+date), outcome and what would warrant another look. Prefer a concrete event
+like a contract change. Add a date only for a time-bound decision or agreed
+cadence. Never create a separate review log just to record a visit.
+
+At the next relevant invocation on or after an agreed date, revisit that
+specific assumption even if the code is unchanged. Material evidence can
+trigger an earlier review. A date alone neither starts a background job nor
+proves a defect. Preserve the outcome when authorized and leave the next
+date open unless agreed.
 
 ## Find the minimum context
 

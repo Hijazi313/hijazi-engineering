@@ -1,6 +1,6 @@
 # Plan, enter and resume a phase
 
-**Load when** scoping a spec, planning phases, assessing start readiness or
+**Load when** scoping a spec, planning phases, assessing start readiness, entering a phase or
 resuming work. Skip a completion check alone.
 
 ## Define the increment
@@ -30,7 +30,10 @@ saving is undecided, provided preview does not classify duplicates.
 
 ## Resume and transition
 
-Locate the last checkpoint and assignment. Read the linked criteria, decisions
+Locate the last checkpoint and assignment, including any relevant review trigger.
+Compare applicable instructions, ownership and dependencies with the last
+known state. If a material difference emerges, reassess that scope before
+relying on prior conclusions. Otherwise continue from the checkpoint. Read the linked criteria, decisions
 and affected invariants. Inspect current changes and compare them with the
 recorded revision. Identify superseded assumptions, stale evidence and unfinished
 work. State the next safe action before continuing within scope.
