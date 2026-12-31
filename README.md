@@ -1,6 +1,6 @@
 # Hijazi Engineering
 
-Hijazi Engineering is a marketplace of engineering skills for Codex, Claude Code and Cursor.
+Hijazi Engineering is a marketplace of engineering skills for Codex, Claude Code and Cursor. [Google Antigravity](#google-antigravity) can install Product Engineering directly from GitHub.
 
 The **Product Engineering** plugin helps you decide how a feature should behave, turn requirements into tickets and verify delivery against an agreed spec. Each skill works independently.
 
@@ -91,6 +91,19 @@ Install the **entire skill directory** for each standalone skill. Copying just S
 
 Choose one installation method per client. All methods use the same instructions. No API keys, hooks, MCP servers, or runtime scripts are required by these skills.
 
+### Google Antigravity
+
+With the [Antigravity CLI](https://antigravity.google/docs/plugins/) installed, run these commands in a terminal.
+
+```sh
+agy plugin install https://github.com/Hijazi313/hijazi-engineering
+agy plugin list --json
+```
+
+Look for an enabled `product-engineering` entry with three skills — `product-feature-planning`, `task-spec-shaper` and `spec-driven-delivery`. Open a new agent conversation and try “Can we close the refund phase if the only evidence is a ticket marked done?” Expect a request for verification evidence before closing.
+
+The [Antigravity manifest](.antigravity-plugin/plugin.json) installs Product Engineering directly from this repository. No marketplace registration is needed. For a local checkout, run `agy plugin validate .` and `agy plugin install .` from the repository root instead. To use one skill without the CLI, follow the [standalone instructions](#standalone-project-installation).
+
 ### Claude Code
 
 Run in your terminal, then open a new session.
@@ -143,10 +156,11 @@ Cursor's documentation now redirects to Grok Build. Menu names may vary by relea
 
 ### Standalone project installation
 
-From your target project, use a POSIX shell. Set `base` to the directory for your client. Codex and recent Cursor releases can share `.agents/skills`. Avoid duplicate copies in directories scanned by the same client.
+From your target project, use a POSIX shell. Set `base` to the directory for your client. Antigravity, Codex and recent Cursor releases can share `.agents/skills`. Avoid duplicate copies in directories scanned by the same client.
 
 | Client | Project directory | Personal directory |
 | --- | --- | --- |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills` | `~/.gemini/config/skills` |
 | Claude Code | `.claude/skills` | `~/.claude/skills` |
 | Codex | `.agents/skills` | `~/.agents/skills` |
 | Cursor | `.cursor/skills` | `~/.cursor/skills` |
